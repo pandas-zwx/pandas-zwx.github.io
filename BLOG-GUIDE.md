@@ -2,7 +2,7 @@
 
 ## Status
 
-Online editing requires the one-time authentication and GitHub Pages setup in `integrations/decap-auth/SETUP.md`. Until that setup is completed, `/admin/` shows a setup notice; it does not claim that publishing works.
+The Cloudflare OAuth Worker is deployed and the editor is configured. Open `/admin/` and sign in with your GitHub account. Setup details are recorded in `integrations/decap-auth/SETUP.md`.
 
 ## Articles: write locally
 
