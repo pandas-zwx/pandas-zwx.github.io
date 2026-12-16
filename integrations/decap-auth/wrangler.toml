@@ -1,4 +1,8 @@
-name = "pandas-moments-auth"
+name = "pandas-zwx-oauth"
 main = "worker.mjs"
-compatibility_date = "2026-12-01"
-# Store GITHUB_CLIENT_ID and GITHUB_CLIENT_SECRET as Worker secrets.
+compatibility_date = "2026-12-16"
+preview_urls = false
+# GITHUB_CLIENT_ID is a dashboard variable; GITHUB_CLIENT_SECRET is a secret.
+
+# Preserve the Client ID configured in the dashboard; secrets stay server-side.
+keep_vars = true

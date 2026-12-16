@@ -2,9 +2,9 @@
 
 ## 1. Cloudflare Worker
 
-Sign in at https://dash.cloudflare.com/ . Open Workers & Pages, create a Worker named `pandas-moments-auth` (the Hello World starter is sufficient). In Edit Code, replace the starter with the complete contents of `worker.mjs`, then deploy.
+Sign in at https://dash.cloudflare.com/ . Open Workers & Pages, create a Worker named `pandas-zwx-oauth` (the Hello World starter is sufficient). In Edit Code, replace the starter with the complete contents of `worker.mjs`, then deploy.
 
-Copy the actual Worker URL, such as `https://pandas-moments-auth.YOUR-SUBDOMAIN.workers.dev`. Do not use this example literally.
+Copy the actual Worker URL, such as `https://pandas-zwx-oauth.24211510018.workers.dev`. Do not use this example literally.
 
 ## 2. GitHub OAuth App
 
@@ -17,7 +17,7 @@ Open https://github.com/settings/applications/new while signed in as `pandas-zwx
 
 Create the app. Copy its Client ID and generate a Client Secret.
 
-In the Worker → Settings → Variables and Secrets, add two encrypted secrets:
+In the Worker → Settings → Variables and Secrets, add the Client ID as a variable and the Client Secret as an encrypted secret:
 
 - `GITHUB_CLIENT_ID`: the Client ID
 - `GITHUB_CLIENT_SECRET`: the Client Secret
@@ -29,7 +29,7 @@ Deploy the updated Worker. Never commit or share the secret in chat. The OAuth p
 Tell the assistant the **public Worker URL only**, or run:
 
 ```sh
-node tools/configure-admin.cjs https://pandas-moments-auth.YOUR-SUBDOMAIN.workers.dev
+node tools/configure-admin.cjs https://pandas-zwx-oauth.24211510018.workers.dev
 npm run publish
 ```
 
