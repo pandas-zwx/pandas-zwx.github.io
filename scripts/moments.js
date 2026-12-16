@@ -11,7 +11,9 @@ function moments() {
     if (!/^[a-zA-Z0-9_-]+$/.test(id)) throw new Error(`Invalid moment filename: ${file}`);
     const entry = yaml.load(fs.readFileSync(path.join(dir, file), 'utf8'));
     if (!entry || typeof entry.content !== 'string' || !entry.date || !Number.isFinite(Date.parse(entry.date))) throw new Error(`Invalid moment: ${file}`);
-    const photos = entry.photos || [];
+    const rawPhotos = entry.photos || [];
+    if (!Array.isArray(rawPhotos)) throw new Error(`Invalid photos in ${file}`);
+    const photos = rawPhotos.filter(p => p !== null && p !== '');
     if (!Array.isArray(photos) || photos.some(p => typeof p !== 'string' || !p.startsWith('/images/moments/'))) throw new Error(`Invalid photo path in ${file}`);
     return {...entry, id, photos, url: `/moments/${id}/`};
   }).sort((a,b) => Date.parse(b.date) - Date.parse(a.date));
