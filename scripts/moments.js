@@ -8,7 +8,7 @@ function moments() {
   if (!fs.existsSync(dir)) return [];
   return fs.readdirSync(dir).filter(f => f.endsWith('.yml')).map(file => {
     const id = file.slice(0, -4);
-    if (!/^[a-zA-Z0-9_-]+$/.test(id)) throw new Error(`Invalid moment filename: ${file}`);
+    if (!/^[\p{L}\p{M}\p{N}_-]+$/u.test(id)) throw new Error(`Invalid moment filename: ${file}`);
     const entry = yaml.load(fs.readFileSync(path.join(dir, file), 'utf8'));
     if (!entry || typeof entry.content !== 'string' || !entry.date || !Number.isFinite(Date.parse(entry.date))) throw new Error(`Invalid moment: ${file}`);
     const rawPhotos = entry.photos || [];
