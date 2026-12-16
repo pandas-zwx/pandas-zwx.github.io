@@ -5,3 +5,8 @@ db.json
 node_modules/
 public/
 .deploy*/
+.env
+.env.*
+!.env.example
+.dev.vars
+.wrangler/

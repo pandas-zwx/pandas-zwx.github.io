@@ -1,0 +1,319 @@
+/* 设置背景图片 */
+body {
+  background-image: url('/images/background.jpg');
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-attachment: fixed;
+  background-position: center;
+}
+
+/* 设置内容区域为半透明白色，确保文字可读 */
+.main-inner {
+  background: rgba(255, 255, 255, 0.92);
+  border-radius: 10px;
+  padding: 20px;
+  margin: 20px auto;
+  max-width: 1500px;
+  width: calc(100% - 40px);
+  box-sizing: border-box;
+}
+
+/* 自定义代码块样式 */
+.highlight {
+  border-radius: 10px;
+  margin: 15px 0;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+/* 代码行号样式 */
+.gutter pre {
+  color: #666;
+  background: #f8f8f8;
+  padding-right: 10px;
+}
+
+
+// ===============================
+// 左侧 Sidebar 顶部 Table of Contents / Overview
+// ===============================
+
+// 左侧 sidebar 整体下移
+.sidebar-inner {
+  padding-top: 36px !important;
+}
+
+// 修复 Table of Contents / Overview 字体放大后被遮挡的问题
+.sidebar-nav {
+  margin-bottom: 52px !important;
+  padding-bottom: 18px !important;
+  height: auto !important;
+  min-height: 54px !important;
+  line-height: normal !important;
+  overflow: visible !important;
+  display: flex !important;
+  align-items: center !important;
+}
+
+// Table of Contents / Overview 两个 tab
+.sidebar-nav li,
+.sidebar-nav .sidebar-nav-toc,
+.sidebar-nav .sidebar-nav-overview {
+  font-size: 30px !important;
+  line-height: 1.5 !important;
+  height: auto !important;
+  min-height: 46px !important;
+  padding-bottom: 12px !important;
+  overflow: visible !important;
+}
+
+// Table of Contents / Overview 之间的间距
+.sidebar-nav li {
+  margin-right: 28px !important;
+}
+
+// 当前选中的 Table of Contents 下划线往下移一点
+.sidebar-nav .sidebar-nav-active {
+  border-bottom-width: 1px !important;
+  padding-bottom: 12px !important;
+}
+
+
+// ===============================
+// 左侧文章目录 TOC 样式
+// 你已经把最大深度设置为 1，所以重点放大一级标题间距
+// ===============================
+
+// 左侧目录整体
+.post-toc {
+  margin-top: 28px !important;
+  font-size: 22px !important;
+  line-height: 2.2 !important;
+  overflow: visible !important;
+}
+
+// TOC 内容区域
+.post-toc .post-toc-content {
+  padding-top: 10px !important;
+  overflow: visible !important;
+}
+
+// TOC 列表整体
+.post-toc .post-toc-content .nav,
+.post-toc ol.nav {
+  padding-left: 0 !important;
+  margin-top: 18px !important;
+  overflow: visible !important;
+}
+
+// 一级目录项：重点加大每个标题之间的距离
+.post-toc .post-toc-content .nav > .nav-item,
+.post-toc .post-toc-content .nav .nav-level-1,
+.post-toc ol.nav > li.nav-item,
+.post-toc li.nav-level-1 {
+  margin-top: 0 !important;
+  margin-bottom: 34px !important;
+  padding-top: 4px !important;
+  padding-bottom: 10px !important;
+  line-height: 2.1 !important;
+  height: auto !important;
+  overflow: visible !important;
+}
+
+// 一级目录链接
+.post-toc .post-toc-content .nav > .nav-item > .nav-link,
+.post-toc .post-toc-content .nav .nav-level-1 > .nav-link,
+.post-toc ol.nav > li.nav-item > .nav-link,
+.post-toc li.nav-level-1 > .nav-link {
+  display: block !important;
+  font-size: 22px !important;
+  line-height: 1.8 !important;
+  padding-top: 8px !important;
+  padding-bottom: 12px !important;
+  white-space: normal !important;
+  word-break: break-word !important;
+  height: auto !important;
+  overflow: visible !important;
+}
+
+// 一级目录文字
+.post-toc .post-toc-content .nav > .nav-item > .nav-link span,
+.post-toc .post-toc-content .nav .nav-level-1 > .nav-link span,
+.post-toc .nav-link span {
+  font-size: 22px !important;
+  line-height: 1.8 !important;
+}
+
+// 目录编号
+.post-toc .post-toc-content .nav .nav-number,
+.post-toc .nav-number {
+  font-size: 22px !important;
+  margin-right: 8px !important;
+}
+
+// 当前选中的目录项
+.post-toc .post-toc-content .nav .nav-link.active,
+.post-toc .nav-link.active {
+  font-weight: 700 !important;
+}
+
+// 当前选中项的下划线不要贴着文字
+.post-toc .nav-link {
+  border-bottom-width: 1px !important;
+}
+
+
+// ===============================
+// 首页顶部 Tags / Categories 菜单样式
+// ===============================
+
+// 首页顶部 Tags / Categories 菜单整体间距
+.site-nav .menu .menu-item {
+  margin: 0 34px !important;
+}
+
+// 菜单文字变大
+.site-nav .menu .menu-item a,
+.site-nav .menu .menu-item span {
+  font-size: 25px !important;
+  line-height: 2 !important;
+}
+
+// 菜单图标变大
+.site-nav .menu .menu-item i,
+.site-nav .menu .menu-item .fa,
+.site-nav .menu .menu-item-icon {
+  font-size: 31px !important;
+  margin-bottom: 10px !important;
+}
+
+// Tags / Categories 文字本身
+.site-nav .menu .menu-item-name {
+  font-size: 25px !important;
+  line-height: 2 !important;
+}
+
+
+// ===============================
+// 顶部标题样式
+// ===============================
+
+// 顶部主标题：Welcome to Pandas-zwx's channel
+.site-title {
+  font-size: 44px !important;
+  line-height: 1.5 !important;
+  font-weight: 700 !important;
+}
+
+// 顶部副标题：Chatty Animal Lover 🐾
+.site-subtitle {
+  font-size: 26px !important;
+  line-height: 1.8 !important;
+  margin-top: 18px !important;
+}
+
+// 标题黑色背景块放大
+.brand {
+  padding: 10px 30px !important;
+}
+
+// 顶部 header 区域放大
+.header-inner {
+  padding-top: 30px !important;
+  padding-bottom: 30px !important;
+}
+
+
+// ===============================
+// 首页文章列表间距调整
+// 缩小每一篇 blog 标题之间的距离
+// ===============================
+
+// 首页每篇文章整体块之间的距离
+.index .post-block,
+.home .post-block,
+.posts-expand .post-block {
+  margin-top: 28px !important;
+  margin-bottom: 24px !important;
+  padding-top: 18px !important;
+  padding-bottom: 18px !important;
+}
+
+// 首页文章标题本身的上下距离
+.index .post-title,
+.home .post-title,
+.posts-expand .post-title {
+  margin-top: 8px !important;
+  margin-bottom: 10px !important;
+  line-height: 1.5 !important;
+}
+
+// 首页文章标题文字
+.index .post-title-link,
+.home .post-title-link,
+.posts-expand .post-title-link {
+  font-size: 30px !important;
+  line-height: 1.5 !important;
+}
+
+// 标题下面日期、分类那一行
+.index .post-meta,
+.home .post-meta,
+.posts-expand .post-meta {
+  margin-top: 6px !important;
+  margin-bottom: 12px !important;
+  line-height: 1.6 !important;
+}
+
+// 每篇文章之间的分隔线
+.index .post-eof,
+.home .post-eof,
+.posts-expand .post-eof {
+  margin: 24px auto 22px !important;
+}
+
+// 如果首页文章摘要为空，也不要留下太大空白
+.index .post-body,
+.home .post-body,
+.posts-expand .post-body {
+  margin-top: 8px !important;
+  margin-bottom: 8px !important;
+}
+
+
+
+// ===============================
+// Tags / Categories 页面内容区字体放大
+// ===============================
+
+// Tags 页面中的 tag 名称
+.tag-list-link,
+.tag-cloud a,
+.tag-cloud-tags a {
+  font-size: 22px !important;
+  line-height: 2.2 !important;
+}
+
+// Tags 页面中的数量
+.tag-list-count {
+  font-size: 16px !important;
+  padding: 2px 6px !important;
+}
+
+// Categories 页面中的分类名称
+.category-list-link {
+  font-size: 22px !important;
+  line-height: 2.2 !important;
+}
+
+// Categories 页面中的数量小方块，比如 变分法 2 里的 2
+.category-list-count {
+  font-size: 16px !important;
+  padding: 2px 6px !important;
+}
+
+// Categories 列表整体间距
+.category-list,
+.tag-list {
+  font-size: 22px !important;
+  line-height: 2.2 !important;
+}

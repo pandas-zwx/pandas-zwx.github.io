@@ -1,0 +1,4 @@
+name = "pandas-moments-auth"
+main = "worker.mjs"
+compatibility_date = "2026-12-01"
+# Store GITHUB_CLIENT_ID and GITHUB_CLIENT_SECRET as Worker secrets.
