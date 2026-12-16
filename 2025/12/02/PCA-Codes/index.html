@@ -1,349 +1,817 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width">
-<meta name="theme-color" content="#222" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#222" media="(prefers-color-scheme: dark)"><meta name="generator" content="Hexo 5.4.2">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="keywords" content="Cats, Dogs, Chatting, Jokes, Student Life">
+    
+    
+    <meta name="author" content="Pandas-zwx">
+    
+    <!-- Completely eliminate flash of wrong theme -->
+    <script>
+        (function() {
+            const THEME_KEY = "REDEFINE-THEME-STATUS";
+            const DARK = "dark", LIGHT = "light";
+            
+            // Get preferred theme
+            function getTheme() {
+                try {
+                    const saved = localStorage.getItem(THEME_KEY);
+                    if (saved) {
+                        const { isDark } = JSON.parse(saved);
+                        return isDark ? DARK : LIGHT;
+                    }
+                } catch (e) {}
+                
+                return matchMedia("(prefers-color-scheme: dark)").matches ? DARK : LIGHT;
+            }
+            
+            // Apply theme to document
+            function applyTheme(theme) {
+                const isDark = theme === DARK;
+                const root = document.documentElement;
+                
+                // Set classes for compatibility
+                root.classList.add(theme);
+                root.classList.remove(isDark ? LIGHT : DARK);
+                root.style.colorScheme = theme;
+            }
+            
+            // Initial application
+            const theme = getTheme();
+            applyTheme(theme);
+            
+            // Listen for system preference changes
+            matchMedia("(prefers-color-scheme: dark)").addEventListener("change", ({ matches }) => {
+                // Only update if using system preference (no localStorage entry)
+                if (!localStorage.getItem(THEME_KEY)) {
+                    applyTheme(matches ? DARK : LIGHT);
+                }
+            });
+            
+            // Set body classes ASAP (before DOMContentLoaded)
+            (function() {
+                const addBodyClass = () => {
+                    const b = document.body;
+                    if (!b) return false;
+                    b.classList.add(theme + "-mode");
+                    return true;
+                };
 
-  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-next.png">
-  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32-next.png">
-  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16-next.png">
-  <link rel="mask-icon" href="/images/logo.svg" color="#222">
+                // Try immediately
+                if (addBodyClass()) return;
 
-<link rel="stylesheet" href="/css/main.css">
+                // Observe until body exists
+                const mo = new MutationObserver(() => {
+                    if (addBodyClass()) mo.disconnect();
+                });
+                mo.observe(document.documentElement, { childList: true, subtree: true });
+            })();
+        })();
+    </script>
+    
+    <!-- preconnect -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-
-
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css" integrity="sha256-VHqXKFhhMxcpubYf9xiWdCiojEbY9NexQ4jh8AxbvcM=" crossorigin="anonymous">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.1.1/animate.min.css" integrity="sha256-PR7ttpcvz8qrF57fur/yAx1qXMFJeJFiA6pSzWi0OIE=" crossorigin="anonymous">
-
-<script class="next-config" data-name="main" type="application/json">{"hostname":"pandas-zwx.github.io","root":"/","images":"/images","scheme":"Muse","darkmode":true,"version":"8.26.0","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"github","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"mac"},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"lazyload":false,"pangu":false,"comments":{"style":"utterances","active":"utterances","storage":true,"lazyload":false,"display":"post","nav":null,"activeClass":"utterances"},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"prism":false,"i18n":{"placeholder":"Searching...","empty":"We didn't find any results for the search: ${query}","hits_time":"${hits} results found in ${time} ms","hits":"${hits} results found"}}</script><script src="/js/config.js" defer></script>
-
-    <meta name="description" content="0 PCA的过程1. 数据准备与中心化原始表达矩阵 A (n×p)：n个样本，p个基因对每个基因（特征）进行中心化：B &#x3D; A - A.mean(axis&#x3D;0)中心化后矩阵 B：每列均值为0 2. 奇异值分解（SVD）这里用的是紧凑型SVD，为零的奇异值直接省略了。对中心化矩阵 B 进行SVD分解：B &#x3D; UΣVᵀ其中：U：左奇异向量矩阵 (n×r)Σ：奇异值对角矩阵 (r×r)Vᵀ：右奇异向量矩">
+    
+    <!--- Seo Part-->
+    
+    <link rel="canonical" href="https://pandas-zwx.github.io/2025/12/02/pca-codes/"/>
+    <meta name="robots" content="index,follow">
+    <meta name="googlebot" content="index,follow">
+    <meta name="revisit-after" content="1 days">
+    
+    
+        
+        <meta name="description" content="Undergraduate at Yunnan University, Master student at Fudan University Institutes of Biomedical Sciences. Love chatting, cats, dogs, and making people laugh.">
 <meta property="og:type" content="article">
 <meta property="og:title" content="PCA原理及代码实现">
 <meta property="og:url" content="https://pandas-zwx.github.io/2025/12/02/PCA-Codes/index.html">
 <meta property="og:site_name" content="Welcome to Pandas-zwx&#39;s channel">
-<meta property="og:description" content="0 PCA的过程1. 数据准备与中心化原始表达矩阵 A (n×p)：n个样本，p个基因对每个基因（特征）进行中心化：B &#x3D; A - A.mean(axis&#x3D;0)中心化后矩阵 B：每列均值为0 2. 奇异值分解（SVD）这里用的是紧凑型SVD，为零的奇异值直接省略了。对中心化矩阵 B 进行SVD分解：B &#x3D; UΣVᵀ其中：U：左奇异向量矩阵 (n×r)Σ：奇异值对角矩阵 (r×r)Vᵀ：右奇异向量矩">
+<meta property="og:description" content="Undergraduate at Yunnan University, Master student at Fudan University Institutes of Biomedical Sciences. Love chatting, cats, dogs, and making people laugh.">
 <meta property="og:locale" content="en_US">
-<meta property="og:image" content="https://pandas-zwx.github.io/2025/12/02/PCA-Codes/PCA.png">
-<meta property="og:image" content="https://pandas-zwx.github.io/2025/12/02/PCA-Codes/PCA1.png">
-<meta property="og:image" content="https://pandas-zwx.github.io/2025/12/02/PCA-Codes/PCA_manual.png">
-<meta property="og:image" content="https://pandas-zwx.github.io/2025/12/02/PCA-Codes/PCA_manual_contribution.png">
-<meta property="og:image" content="https://pandas-zwx.github.io/2025/12/02/PCA-Codes/sklearn_PCA.png">
+<meta property="og:image" content="https://pandas-zwx.github.io/images/background.jpg">
 <meta property="article:published_time" content="2025-12-02T02:44:53.000Z">
 <meta property="article:modified_time" content="2026-06-12T09:32:08.209Z">
 <meta property="article:author" content="Pandas-zwx">
 <meta property="article:tag" content="主成分分析">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:image" content="https://pandas-zwx.github.io/2025/12/02/PCA-Codes/PCA.png">
+<meta name="twitter:image" content="https://pandas-zwx.github.io/images/background.jpg">
+    
+    
+    <!--- Icon Part-->
+    <link rel="icon" type="image/png" href="/images/pandas-mark.svg" sizes="192x192">
+    <link rel="apple-touch-icon" sizes="180x180" href="/images/pandas-mark.svg">
+    <meta name="theme-color" content="#94677c">
+    <link rel="shortcut icon" href="/images/pandas-mark.svg">
+    <!--- Page Info-->
+    
+    <title>
+        
+            PCA原理及代码实现 | Pandas-zwx
+        
+    </title>
+
+    
+<link rel="stylesheet" href="/fonts/Chillax/chillax.css">
 
 
-<link rel="canonical" href="https://pandas-zwx.github.io/2025/12/02/PCA-Codes/">
+    <!--- Inject Part-->
+    
+        
+            
+    
+            
+    
+            
+                
+                    <link rel="stylesheet" href="/css/pandas.css">
+            
+    
+
+    
+<link rel="stylesheet" href="/css/style.css">
 
 
-<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"en","comments":true,"permalink":"https://pandas-zwx.github.io/2025/12/02/PCA-Codes/","path":"2025/12/02/PCA-Codes/","title":"PCA原理及代码实现"}</script>
+    
+        
+<link rel="stylesheet" href="/css/build/tailwind.css">
 
-<script class="next-config" data-name="calendar" type="application/json">""</script>
-<title>PCA原理及代码实现 | Welcome to Pandas-zwx's channel</title>
-  
+    
+
+    
+<link rel="stylesheet" href="/fonts/GeistMono/geist-mono.css">
+
+    
+<link rel="stylesheet" href="/fonts/Geist/geist.css">
+
+    <!--- Font Part-->
+    
+    
+    
+    
+    
+    
+
+    <script id="hexo-configurations">
+    window.config = {"hostname":"pandas-zwx.github.io","root":"/","language":"en","path":"search.json"};
+    window.theme = {"articles":{"style":{"font_size":"17px","line_height":1.85,"image_border_radius":"14px","image_alignment":"center","image_caption":false,"link_icon":true,"delete_mask":false,"title_alignment":"left","headings_top_spacing":{"h1":"3.2rem","h2":"2.4rem","h3":"1.9rem","h4":"1.6rem","h5":"1.4rem","h6":"1.3rem"}},"word_count":{"enable":true,"count":true,"min2read":true},"author_label":{"enable":false,"auto":false,"list":[]},"code_block":{"copy":true,"style":"mac","highlight_theme":{"light":"github","dark":"vs2015"},"font":{"enable":false,"family":null,"url":null}},"toc":{"enable":true,"max_depth":3,"number":false,"expand":true,"init_open":true},"copyright":{"enable":false,"default":"cc_by_nc_sa"},"lazyload":true,"pangu_js":false,"recommendation":{"enable":false,"title":"推荐阅读","limit":3,"mobile_limit":2,"placeholder":"/images/wallhaven-wqery6-light.webp","skip_dirs":[]}},"colors":{"primary":"#94677c","secondary":null,"default_mode":"light"},"global":{"fonts":{"chinese":{"enable":false,"family":null,"url":null},"english":{"enable":false,"family":null,"url":null},"title":{"enable":false,"family":null,"url":null}},"content_max_width":"1120px","sidebar_width":"240px","hover":{"shadow":true,"scale":false},"scroll_progress":{"bar":false,"percentage":true},"website_counter":{"url":"https://cn.vercount.one/js","enable":false,"site_pv":true,"site_uv":true,"post_pv":true},"single_page":false,"preloader":{"enable":false,"custom_message":null},"side_tools":{"gear_rotation":true,"auto_expand":false},"open_graph":{"enable":true,"image":"/images/background.jpg","description":"Undergraduate at Yunnan University, Master student at Fudan University Institutes of Biomedical Sciences. Love chatting, cats, dogs, and making people laugh."},"google_analytics":{"enable":false,"id":null}},"home_banner":{"enable":true,"style":"static","image":{"light":"/images/background.jpg","dark":"/images/background.jpg"},"title":"Welcome to<br>Pandas-zwx’s channel","subtitle":{"text":["Chatty Animal Lover 🐾"],"hitokoto":{"enable":false,"show_author":false,"api":"https://v1.hitokoto.cn"},"typing_speed":35,"backing_speed":80,"starting_delay":0,"backing_delay":1500,"loop":false,"smart_backspace":true},"text_color":{"light":"#fff","dark":"#d1d1b6"},"text_style":{"title_size":"3.8rem","subtitle_size":"1.25rem","line_height":1.2},"custom_font":{"enable":false,"family":null,"url":null},"social_links":{"enable":false,"style":"default","links":[{"icon":"fa-brands fa-github","url":null},{"icon":"fa-brands fa-twitter","url":null},{"icon":"fa-solid fa-at","url":"you@example.com"},{"icon":"fa-brands fa-telegram","url":null},{"icon":"/images/custom-icon.svg","url":null}],"qrs":[{"icon":"fa-brands fa-weixin","qr":null},{"icon":"/images/custom-icon.svg","qr":null}]}},"plugins":{"feed":{"enable":false},"aplayer":{"enable":false,"type":"fixed","audios":[{"name":null,"artist":null,"url":null,"cover":null,"lrc":null}]},"mermaid":{"enable":false,"version":"11.4.1","theme":{"light":"default","dark":"dark"}}},"version":"2.9.0","navbar":{"auto_hide":false,"color":{"left":"#b28b9b","right":"#d8bba9","transparency":85},"width":{"home":"1200px","pages":"1120px"},"links":{"Home":{"path":"/","icon":"fa-regular fa-house"},"Articles":{"path":"/archives/"},"Moments":{"path":"/moments/"},"About":{"path":"/about/"}},"search":{"enable":true,"preload":true}},"page_templates":{"friends_column":2,"tags_style":"blur","masonry":{"batch_size":12,"initial_batch_size":24}},"home":{"sidebar":{"enable":true,"position":"right","first_item":"info","announcement":"Notes, ideas, and a little everyday life.","show_on_mobile":true,"links":{"Archives":{"path":"/archives/","icon":"fa-regular fa-calendar"},"Categories":{"path":"/categories/","icon":"fa-regular fa-folder"},"Tags":{"path":"/tags/","icon":"fa-regular fa-tag"},"Moments":{"path":"/moments/","icon":"fa-regular fa-camera"}}},"article_date_format":"MMM D, YYYY","excerpt_length":130,"categories":{"enable":true,"limit":3},"tags":{"enable":true,"limit":3}},"footer":{"runtime":false,"icon":"","start":"2025/11/30 00:00:00","statistics":false,"customize":"","icp":{"enable":false,"number":null,"url":null}},"footerStart":"2025/11/30 00:00:00","mermaid":{"style":{"light":"default","dark":"dark"}}};
+    window.lang_ago = {"second":"%s seconds ago","minute":"%s minutes ago","hour":"%s hours ago","day":"%s days ago","week":"%s weeks ago","month":"%s months ago","year":"%s years ago"};
+    window.i18n = {"search":"Search...","toc":"On this page","prev":"Prev","next":"Next","prev_posts":"Prev posts","next_posts":"Next posts","page":"Page %d","recent_posts":"Recent Posts","share":"Share","powered_by":"POWERED BY %s","theme":"THEME","rss_feed":"RSS Feed","category":"Category","categories":"Categories","tag":"Tag","tags":"Tags","post":"Post","posts":"Posts","tagcloud":"Tag Cloud","comment":"Comment","comments":"Comments","home":"Home","archive":"Archive","archives":"Archives","top":"TOP","sticky":"Sticky","go-back-home":"Go Back Home","masonry_loading":"Loading photos...","image_viewer":"Image viewer","close":"Close","exif":{"title":"EXIF","cards":{"camera":"Camera","lens":"Lens","exposure":"Exposure","other":"Other"},"fields":{"make":"Brand","model":"Model","date_taken":"Date taken","lens_model":"Lens","focal_length":"Focal length","focus_mode":"Focus mode","shutter":"Shutter","aperture":"Aperture","iso":"ISO","exposure_program":"Exposure program","exposure_compensation":"Exposure compensation","metering_mode":"Metering mode","flash":"Flash","white_balance":"White balance","latitude":"Latitude","longitude":"Longitude","altitude":"Altitude"},"status":{"loading":"Loading...","no_exif":"No EXIF available","library_missing":"EXIF library not loaded","image_source_missing":"Image source unavailable","unavailable":"EXIF unavailable (blocked by CORS or missing metadata)","flag_unavailable":"EXIF unavailable"}},"about":"About","changelog":"Changelog","links":"Links","link":"Link","friends":"Friends","friend":"Friend","timeline":"Timeline","shuoshuo":"Shuoshuo","bookmarks":"Bookmarks","site_uv":"VISITOR COUNT","site_pv":"TOTAL PAGE VIEWS","read_more":"Read more","wordcount":"Words","min2read":"Mins","status":"Status","runtime":"Blog up for","days":"days","hours":"hrs","minutes":"Min","seconds":"Sec","optimized_by":"and Optimized by Evan","rights":"All Rights Reserved","site_posts":"%s posts in total","site_wordcount":"%s words in total","copyright":{"author":"Author","title":"Title","link":"Link","create_time":"Created at","update_time":"Updated at","license_title":"License","license_content":"This work is licensed under %s.","all_rights_reserved":"All Rights Reserved &#169; %s","public_domain":"This work is in the public domain."},"ago":{"second":"%s seconds ago","minute":"%s minutes ago","hour":"%s hours ago","day":"%s days ago","week":"%s weeks ago","month":"%s months ago","year":"%s years ago"},"create_time":"Created","update_time":"Updated","expired":"This post is written %s days ago, and the content may not be up to date."};
+    window.data = {"masonry":false};
+  </script>
+    
+    <!--- Fontawesome Part-->
+    
+<link rel="stylesheet" href="/fontawesome/fontawesome.min.css">
+
+    
+<link rel="stylesheet" href="/fontawesome/brands.min.css">
+
+    
+<link rel="stylesheet" href="/fontawesome/solid.min.css">
+
+    
+<link rel="stylesheet" href="/fontawesome/regular.min.css">
+
+    
+    
+    
+    
+<meta name="generator" content="Hexo 5.4.2"></head>
 
 
+<body>
+	<div class="progress-bar-container">
+	
 
-
-
-
-
-
-  
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js" integrity="sha256-XL2inqUJaslATFnHdJOi9GfQ60on8Wx1C2H8DYiN1xY=" crossorigin="anonymous" defer></script>
-<script src="/js/utils.js" defer></script><script src="/js/motion.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script>
-
-  
-
-
-
-
-
-
-  
-
-
-
-
-
-  <noscript>
-    <link rel="stylesheet" href="/css/noscript.css">
-  </noscript>
-</head>
-
-<body itemscope itemtype="http://schema.org/WebPage" class="use-motion">
-  <div class="headband"></div>
-
-  <main class="main">
-    <div class="column">
-      <header class="header" itemscope itemtype="http://schema.org/WPHeader"><div class="site-brand-container">
-  <div class="site-nav-toggle">
-    <div class="toggle" aria-label="Toggle navigation bar" role="button">
-        <span class="toggle-line"></span>
-        <span class="toggle-line"></span>
-        <span class="toggle-line"></span>
-    </div>
-  </div>
-
-  <div class="site-meta">
-
-    <a href="/" class="brand" rel="start">
-      <i class="logo-line"></i>
-      <p class="site-title">Welcome to Pandas-zwx's channel</p>
-      <i class="logo-line"></i>
-    </a>
-      <p class="site-subtitle" itemprop="description">Chatty Animal Lover 🐾</p>
-  </div>
-
-  <div class="site-nav-right">
-    <div class="toggle popup-trigger" aria-label="Search" role="button">
-    </div>
-  </div>
+	
 </div>
 
+<main class="page-container" id="swup">
 
+	
 
-<nav class="site-nav">
-  <ul class="main-menu menu"><li class="menu-item menu-item-tags"><a href="/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>Tags</a></li><li class="menu-item menu-item-categories"><a href="/categories/" rel="section"><i class="fa fa-th fa-fw"></i>Categories</a></li>
-  </ul>
-</nav>
+	<div class="main-content-container flex flex-col justify-between min-h-dvh">
+		<div class="main-content-header">
+			<header class="navbar-container px-6 md:px-12">
+    <div class="navbar-content transition-navbar ">
+        <div class="left">
+            
+            <a class="logo-title" href="/">
+                
+                Pandas-zwx
+                
+            </a>
+        </div>
 
+        <div class="right">
+            <!-- PC -->
+            <div class="desktop">
+                <ul class="navbar-list">
+                    
+                        
+                            
 
+                            <li class="navbar-item">
+                                <!-- Menu -->
+                                <a class=""
+                                   href="/"
+                                        >
+                                    <i class="fa-regular fa-house fa-fw"></i>
+                                    HOME
+                                    
+                                </a>
 
+                                <!-- Submenu -->
+                                
+                            </li>
+                    
+                        
+                            
+
+                            <li class="navbar-item">
+                                <!-- Menu -->
+                                <a class=""
+                                   href="/archives/"
+                                        >
+                                    
+                                    ARTICLES
+                                    
+                                </a>
+
+                                <!-- Submenu -->
+                                
+                            </li>
+                    
+                        
+                            
+
+                            <li class="navbar-item">
+                                <!-- Menu -->
+                                <a class=""
+                                   href="/moments/"
+                                        >
+                                    
+                                    MOMENTS
+                                    
+                                </a>
+
+                                <!-- Submenu -->
+                                
+                            </li>
+                    
+                        
+                            
+
+                            <li class="navbar-item">
+                                <!-- Menu -->
+                                <a class=""
+                                   href="/about/"
+                                        >
+                                    
+                                    ABOUT
+                                    
+                                </a>
+
+                                <!-- Submenu -->
+                                
+                            </li>
+                    
+                    
+                        <li class="navbar-item search search-popup-trigger">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                        </li>
+                    
+                </ul>
+            </div>
+            <!-- Mobile -->
+            <div class="mobile">
+                
+                    <div class="icon-item search search-popup-trigger"><i class="fa-solid fa-magnifying-glass"></i>
+                    </div>
+                
+                <div class="icon-item navbar-bar">
+                    <div class="navbar-bar-middle"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Mobile sheet -->
+    <div class="navbar-drawer h-dvh w-full absolute top-0 left-0 bg-background-color flex flex-col justify-between">
+        <ul class="drawer-navbar-list flex flex-col px-4 justify-center items-start">
+            
+                
+                    
+
+                    <li class="drawer-navbar-item text-base my-1.5 flex flex-col w-full">
+                        
+                        <a class="py-1.5 px-2 flex flex-row items-center justify-between gap-1 hover:!text-primary active:!text-primary text-2xl font-semibold group border-b border-border-color hover:border-primary w-full "
+                           href="/"
+                        >
+                            <span>
+                                HOME
+                            </span>
+                            
+                                <i class="fa-regular fa-house fa-sm fa-fw"></i>
+                            
+                        </a>
+                        
+
+                        
+                    </li>
+            
+                
+                    
+
+                    <li class="drawer-navbar-item text-base my-1.5 flex flex-col w-full">
+                        
+                        <a class="py-1.5 px-2 flex flex-row items-center justify-between gap-1 hover:!text-primary active:!text-primary text-2xl font-semibold group border-b border-border-color hover:border-primary w-full "
+                           href="/archives/"
+                        >
+                            <span>
+                                ARTICLES
+                            </span>
+                            
+                        </a>
+                        
+
+                        
+                    </li>
+            
+                
+                    
+
+                    <li class="drawer-navbar-item text-base my-1.5 flex flex-col w-full">
+                        
+                        <a class="py-1.5 px-2 flex flex-row items-center justify-between gap-1 hover:!text-primary active:!text-primary text-2xl font-semibold group border-b border-border-color hover:border-primary w-full "
+                           href="/moments/"
+                        >
+                            <span>
+                                MOMENTS
+                            </span>
+                            
+                        </a>
+                        
+
+                        
+                    </li>
+            
+                
+                    
+
+                    <li class="drawer-navbar-item text-base my-1.5 flex flex-col w-full">
+                        
+                        <a class="py-1.5 px-2 flex flex-row items-center justify-between gap-1 hover:!text-primary active:!text-primary text-2xl font-semibold group border-b border-border-color hover:border-primary w-full "
+                           href="/about/"
+                        >
+                            <span>
+                                ABOUT
+                            </span>
+                            
+                        </a>
+                        
+
+                        
+                    </li>
+            
+
+            
+            
+                
+                    
+                    <li class="drawer-navbar-item text-base my-1.5 flex flex-col w-full">
+                        <a class="py-1.5 px-2 flex flex-row items-center justify-between gap-1 hover:!text-primary active:!text-primary text-2xl font-semibold group border-b border-border-color hover:border-primary w-full active"
+                           href="/archives/"
+                        >
+                            <span>Archives</span>
+                            <i class="fa-regular fa-calendar fa-sm fa-fw"></i>
+                        </a>
+                    </li>
+                
+                    
+                    <li class="drawer-navbar-item text-base my-1.5 flex flex-col w-full">
+                        <a class="py-1.5 px-2 flex flex-row items-center justify-between gap-1 hover:!text-primary active:!text-primary text-2xl font-semibold group border-b border-border-color hover:border-primary w-full active"
+                           href="/categories/"
+                        >
+                            <span>Categories</span>
+                            <i class="fa-regular fa-folder fa-sm fa-fw"></i>
+                        </a>
+                    </li>
+                
+                    
+                    <li class="drawer-navbar-item text-base my-1.5 flex flex-col w-full">
+                        <a class="py-1.5 px-2 flex flex-row items-center justify-between gap-1 hover:!text-primary active:!text-primary text-2xl font-semibold group border-b border-border-color hover:border-primary w-full active"
+                           href="/tags/"
+                        >
+                            <span>Tags</span>
+                            <i class="fa-regular fa-tag fa-sm fa-fw"></i>
+                        </a>
+                    </li>
+                
+                    
+            
+        </ul>
+
+        <div class="statistics flex justify-around my-2.5">
+    <a class="item tag-count-item flex flex-col justify-center items-center w-20" href="/tags">
+        <div class="number text-2xl sm:text-xl text-second-text-color font-semibold">19</div>
+        <div class="label text-third-text-color text-sm">Tags</div>
+    </a>
+    <a class="item tag-count-item flex flex-col justify-center items-center w-20" href="/categories">
+        <div class="number text-2xl sm:text-xl text-second-text-color font-semibold">7</div>
+        <div class="label text-third-text-color text-sm">Categories</div>
+    </a>
+    <a class="item tag-count-item flex flex-col justify-center items-center w-20" href="/archives">
+        <div class="number text-2xl sm:text-xl text-second-text-color font-semibold">17</div>
+        <div class="label text-third-text-color text-sm">Posts</div>
+    </a>
+</div>
+    </div>
+
+    <div class="window-mask"></div>
 
 </header>
-        
-  
-  <aside class="sidebar">
 
-    <div class="sidebar-inner sidebar-nav-active sidebar-toc-active">
-      <ul class="sidebar-nav">
-        <li class="sidebar-nav-toc">
-          Table of Contents
-        </li>
-        <li class="sidebar-nav-overview">
-          Overview
-        </li>
-      </ul>
 
-      <div class="sidebar-panel-container">
-        <!--noindex-->
-        <div class="post-toc-wrap sidebar-panel">
-            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#0-PCA%E7%9A%84%E8%BF%87%E7%A8%8B"><span class="nav-text">0 PCA的过程</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#1-%E4%B8%80%E4%BA%9B%E9%97%AE%E9%A2%98"><span class="nav-text">1 一些问题</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#2-PCA%E7%9A%84%E4%BB%A3%E7%A0%81%E5%AE%9E%E7%8E%B0%E5%8F%8A%E5%85%B6%E5%BA%94%E7%94%A8"><span class="nav-text">2 PCA的代码实现及其应用</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#3-%E5%86%99%E5%9C%A8%E6%9C%80%E5%90%8E"><span class="nav-text">3 写在最后</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E5%85%B6%E4%BB%96%E5%AD%A6%E4%B9%A0%E8%B5%84%E6%96%99"><span class="nav-text">其他学习资料</span></a></li></ol></div>
-        </div>
-        <!--/noindex-->
+		</div>
 
-        <div class="site-overview-wrap sidebar-panel">
-          <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
-  <p class="site-author-name" itemprop="name">Pandas-zwx</p>
-  <div class="site-description" itemprop="description">Undergraduate at Yunnan University, Master student at Fudan University Institutes of Biomedical Sciences. Love chatting, cats, dogs, and bragging.</div>
-</div>
-<div class="site-state-wrap animated">
-  <nav class="site-state">
-      <div class="site-state-item site-state-posts">
-        <a href="/archives/">
-          <span class="site-state-item-count">17</span>
-          <span class="site-state-item-name">posts</span>
-        </a>
-      </div>
-      <div class="site-state-item site-state-categories">
-          <a href="/categories/">
-        <span class="site-state-item-count">7</span>
-        <span class="site-state-item-name">categories</span></a>
-      </div>
-      <div class="site-state-item site-state-tags">
-          <a href="/tags/">
-        <span class="site-state-item-count">19</span>
-        <span class="site-state-item-name">tags</span></a>
-      </div>
-  </nav>
-</div>
+		<div class="main-content-body transition-fade-up">
+			
 
-        </div>
-      </div>
-    </div>
+			<div class="main-content">
+				<div class="post-page-container flex relative justify-between box-border w-full h-full">
+	<div class="article-content-container">
 
+		<div class="article-title relative w-full">
+			
+			<div class="w-full flex items-center pt-6 justify-start">
+				<h1 class="article-title-regular text-second-text-color tracking-tight text-4xl md:text-6xl font-semibold px-2 sm:px-6 md:px-8 py-3">PCA原理及代码实现</h1>
+			</div>
+			
+		</div>
+
+		
+		<div class="article-header flex flex-row gap-2 items-center px-2 sm:px-6 md:px-8">
+			<div class="avatar w-[46px] h-[46px] shrink-0 rounded-medium border border-border-color p-px">
+				<img src="/images/pandas-mark.svg">
+			</div>
+			<div class="info flex flex-col justify-between">
+				<div class="author flex items-center">
+					<span class="name text-default-text-color text-lg font-semibold">Pandas-zwx</span>
+					
+				</div>
+				<div class="meta-info">
+					<div class="article-meta-info">
+    <span class="article-date article-meta-item">
+        <i class="fa-regular fa-pen-fancy"></i>&nbsp;
+        <span class="desktop">2025-12-02 10:44:53</span>
+        <span class="mobile">2025-12-02 10:44:53</span>
+        <span class="hover-info">Created</span>
+    </span>
     
-  </aside>
-
-
-    </div>
-
-    <div class="main-inner post posts-expand">
-
-
-  
-
-
-<div class="post-block">
-  
-  
-
-  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="en">
-    <link itemprop="mainEntityOfPage" href="https://pandas-zwx.github.io/2025/12/02/PCA-Codes/">
-
-    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
-      <meta itemprop="image" content="/images/avatar.gif">
-      <meta itemprop="name" content="Pandas-zwx">
-    </span>
-
-    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
-      <meta itemprop="name" content="Welcome to Pandas-zwx's channel">
-      <meta itemprop="description" content="Undergraduate at Yunnan University, Master student at Fudan University Institutes of Biomedical Sciences. Love chatting, cats, dogs, and bragging.">
-    </span>
-
-    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
-      <meta itemprop="name" content="PCA原理及代码实现 | Welcome to Pandas-zwx's channel">
-      <meta itemprop="description" content="">
-    </span>
-      <header class="post-header">
-        <h1 class="post-title" itemprop="name headline">
-          PCA原理及代码实现
-        </h1>
-
-        <div class="post-meta-container">
-          <div class="post-meta">
-    <span class="post-meta-item">
-      <span class="post-meta-item-icon">
-        <i class="far fa-calendar"></i>
-      </span>
-      <span class="post-meta-item-text">Posted on</span>
-
-      <time title="Created: 2025-12-02 10:44:53" itemprop="dateCreated datePublished" datetime="2025-12-02T10:44:53+08:00">2025-12-02</time>
-    </span>
-    <span class="post-meta-item">
-      <span class="post-meta-item-icon">
-        <i class="far fa-calendar-check"></i>
-      </span>
-      <span class="post-meta-item-text">Edited on</span>
-      <time title="Modified: 2026-06-12 17:32:08" itemprop="dateModified" datetime="2026-06-12T17:32:08+08:00">2026-06-12</time>
-    </span>
-    <span class="post-meta-item">
-      <span class="post-meta-item-icon">
-        <i class="far fa-folder"></i>
-      </span>
-      <span class="post-meta-item-text">In</span>
-        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
-          <a href="/categories/%E7%BA%BF%E6%80%A7%E4%BB%A3%E6%95%B0/" itemprop="url" rel="index"><span itemprop="name">线性代数</span></a>
+        <span class="article-date article-meta-item">
+            <i class="fa-regular fa-wrench"></i>&nbsp;
+            <span class="desktop">2026-06-12 17:32:08</span>
+            <span class="mobile">2026-06-12 17:32:08</span>
+            <span class="hover-info">Updated</span>
         </span>
-    </span>
+    
 
-  
+    
+        <span class="article-categories article-meta-item">
+            <i class="fa-regular fa-folders"></i>&nbsp;
+            <ul>
+                
+                
+                    
+                        
+                        <li>
+                            <a href="/categories/%E7%BA%BF%E6%80%A7%E4%BB%A3%E6%95%B0/">线性代数</a>&nbsp;
+                        </li>
+                    
+                    
+                
+            </ul>
+        </span>
+    
+    
+        <span class="article-tags article-meta-item">
+            <i class="fa-regular fa-tags"></i>&nbsp;
+            <ul>
+                
+                    <li>
+                        <a href="/tags/%E4%B8%BB%E6%88%90%E5%88%86%E5%88%86%E6%9E%90/">主成分分析</a>&nbsp;
+                    </li>
+                
+            </ul>
+        </span>
+    
+
+    
+    
+        <span class="article-wordcount article-meta-item">
+            <i class="fa-regular fa-typewriter"></i>&nbsp;<span>1.6k Words</span>
+        </span>
+    
+    
+        <span class="article-min2read article-meta-item">
+            <i class="fa-regular fa-clock"></i>&nbsp;<span>7 Mins</span>
+        </span>
+    
+    
 </div>
 
-        </div>
-      </header>
+				</div>
+			</div>
+		</div>
+		
 
-    
-    
-    
-      
-      <div class="post-body" itemprop="articleBody"><h1 id="0-PCA的过程"><a href="#0-PCA的过程" class="headerlink" title="0 PCA的过程"></a>0 PCA的过程</h1><h2 id="1-数据准备与中心化"><a href="#1-数据准备与中心化" class="headerlink" title="1. 数据准备与中心化"></a>1. 数据准备与中心化</h2><p>原始表达矩阵 A (n×p)：n个样本，p个基因<br>对每个基因（特征）进行中心化：B = A - A.mean(axis=0)<br>中心化后矩阵 B：每列均值为0</p>
+		
+
+
+		<div class="article-content markdown-body px-2 sm:px-6 md:px-8 pb-8">
+			<h1 id="0-PCA的过程"><a href="#0-PCA的过程" class="headerlink" title="0 PCA的过程"></a>0 PCA的过程</h1><h2 id="1-数据准备与中心化"><a href="#1-数据准备与中心化" class="headerlink" title="1. 数据准备与中心化"></a>1. 数据准备与中心化</h2><p>原始表达矩阵 A (n×p)：n个样本，p个基因<br>对每个基因（特征）进行中心化：B = A - A.mean(axis=0)<br>中心化后矩阵 B：每列均值为0</p>
 <h2 id="2-奇异值分解（SVD）"><a href="#2-奇异值分解（SVD）" class="headerlink" title="2. 奇异值分解（SVD）"></a>2. 奇异值分解（SVD）</h2><p>这里用的是紧凑型SVD，为零的奇异值直接省略了。<br>对中心化矩阵 B 进行SVD分解：B = UΣVᵀ<br>其中：<br>U：左奇异向量矩阵 (n×r)<br>Σ：奇异值对角矩阵 (r×r)<br>Vᵀ：右奇异向量矩阵转置 (r×p)</p>
 <h2 id="3-主成分得分计算"><a href="#3-主成分得分计算" class="headerlink" title="3. 主成分得分计算"></a>3. 主成分得分计算</h2><p>主成分方向：V 的列向量（特征向量）<br>样本在主成分空间的坐标：scores = BV<br>等价计算：scores = UΣ<br>每个样本在PC1, PC2, …上的坐标即为PCA降维结果</p>
 <h2 id="4-解释方差"><a href="#4-解释方差" class="headerlink" title="4. 解释方差"></a>4. 解释方差</h2><p>各主成分解释方差比例：explained_variance_ratio = s² / sum(s²)<br>其中 s 为奇异值向量</p>
 <h1 id="1-一些问题"><a href="#1-一些问题" class="headerlink" title="1 一些问题"></a>1 一些问题</h1><h2 id="1-BV的意义是什么？"><a href="#1-BV的意义是什么？" class="headerlink" title="1 BV的意义是什么？"></a>1 BV的意义是什么？</h2><p>我们如果只考虑 bi*vi 的话，bi为p维空间中的一点（是一个p维的向量），vi是一个p维的特征向量。现在我们考虑吧一下两个向量点乘的几何意义：a·b = |a|·|b|·cosx,如果b为单位向量的话，a/b向量点乘的几何意义为a向量在b向量方向上的投影（坐标）。</p>
 <p>所以BV可以理解成，样本点在PCi（特征向量）上的投影（坐标）。我们希望每一个样本点在PCi上的投影坐标的方差尽量大，考虑一个极端情况，如果所有的样本点在PC1上的坐标相差很大，实际上我们完全可以将PC1作为一个轴，并将样本散布在上面，也就是实现了降维。</p>
 <h2 id="2-为什么vi的方向是B投影坐标方差最大的方向？"><a href="#2-为什么vi的方向是B投影坐标方差最大的方向？" class="headerlink" title="2 为什么vi的方向是B投影坐标方差最大的方向？"></a>2 为什么vi的方向是B投影坐标方差最大的方向？</h2><p>下面来进行数学推导：</p>
-<img src="/2025/12/02/PCA-Codes/PCA.png" class="" title="推导过程">
-<img src="/2025/12/02/PCA-Codes/PCA1.png" class="" title="推导过程">
+<img  
+                     lazyload
+                     src="/images/loading.svg"
+                     data-src="/2025/12/02/PCA-Codes/PCA.png"
+                      class="" title="推导过程"
+                >
+<img  
+                     lazyload
+                     src="/images/loading.svg"
+                     data-src="/2025/12/02/PCA-Codes/PCA1.png"
+                      class="" title="推导过程"
+                >
 
-<h1 id="2-PCA的代码实现及其应用"><a href="#2-PCA的代码实现及其应用" class="headerlink" title="2 PCA的代码实现及其应用"></a>2 PCA的代码实现及其应用</h1><h2 id="手动PCA"><a href="#手动PCA" class="headerlink" title="手动PCA"></a>手动PCA</h2><figure class="highlight routeros"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br><span class="line">56</span><br><span class="line">57</span><br><span class="line">58</span><br><span class="line">59</span><br><span class="line">60</span><br><span class="line">61</span><br><span class="line">62</span><br><span class="line">63</span><br><span class="line">64</span><br><span class="line">65</span><br><span class="line">66</span><br><span class="line">67</span><br><span class="line">68</span><br><span class="line">69</span><br><span class="line">70</span><br><span class="line">71</span><br><span class="line">72</span><br><span class="line">73</span><br><span class="line">74</span><br><span class="line">75</span><br><span class="line">76</span><br><span class="line">77</span><br><span class="line">78</span><br><span class="line">79</span><br><span class="line">80</span><br><span class="line">81</span><br><span class="line">82</span><br><span class="line">83</span><br><span class="line">84</span><br><span class="line">85</span><br><span class="line">86</span><br></pre></td><td class="code"><pre><span class="line">import pandas as pd</span><br><span class="line">import numpy as np</span><br><span class="line">import matplotlib.pyplot as plt</span><br><span class="line"><span class="keyword">from</span> sklearn.datasets import load_iris</span><br><span class="line"></span><br><span class="line"><span class="comment"># 1. 加载Iris数据集</span></span><br><span class="line">iris = load_iris()</span><br><span class="line">X = iris.data  </span><br><span class="line">y = iris.target</span><br><span class="line">target_names = iris.target_names</span><br><span class="line"></span><br><span class="line"><span class="built_in">print</span>(<span class="string">&quot;=== Iris Dataset Positive Control ===&quot;</span>)</span><br><span class="line"><span class="built_in">print</span>(f<span class="string">&quot;Data shape: &#123;X.shape&#125;&quot;</span>)</span><br><span class="line"><span class="built_in">print</span>(f<span class="string">&quot;Samples: &#123;X.shape[0]&#125;, Features: &#123;X.shape[1]&#125;&quot;</span>)</span><br><span class="line"><span class="built_in">print</span>(f<span class="string">&quot;Classes: &#123;target_names&#125;&quot;</span>)</span><br><span class="line"><span class="built_in">print</span>(f<span class="string">&quot;Feature names: &#123;iris.feature_names&#125;&quot;</span>)</span><br><span class="line"></span><br><span class="line"><span class="comment"># 2. 数据处理</span></span><br><span class="line">iris_df = pd.DataFrame(X, <span class="attribute">columns</span>=iris.feature_names)</span><br><span class="line">iris_df[<span class="string">&#x27;target&#x27;</span>] = y</span><br><span class="line">iris_df[<span class="string">&#x27;target_name&#x27;</span>] = [target_names[i] <span class="keyword">for</span> i <span class="keyword">in</span> y]</span><br><span class="line"></span><br><span class="line"><span class="built_in">print</span>(<span class="string">&quot;\n=== Manual PCA (Your Method) ===&quot;</span>)</span><br><span class="line"></span><br><span class="line"><span class="comment"># 行为样本 ，列为特征</span></span><br><span class="line">A = iris_df[iris.feature_names]  # (150, 4)</span><br><span class="line"><span class="built_in">print</span>(f<span class="string">&quot;Final A shape: &#123;A.shape&#125;&quot;</span>)</span><br><span class="line"><span class="built_in">print</span>(f<span class="string">&quot;the rank of A is &#123;np.linalg.matrix_rank(A)&#125;&quot;</span>)</span><br><span class="line"></span><br><span class="line"><span class="comment"># 中心化</span></span><br><span class="line">B = A - A.mean()</span><br><span class="line"><span class="built_in">print</span>(f<span class="string">&quot;Centered B shape: &#123;B.shape&#125;&quot;</span>)</span><br><span class="line"><span class="built_in">print</span>(f<span class="string">&quot;the rank of B is &#123;np.linalg.matrix_rank(B)&#125;&quot;</span>)</span><br><span class="line"></span><br><span class="line"><span class="comment"># 3. 进行SVD分解</span></span><br><span class="line">U, s, Vt = np.linalg.svd(B, <span class="attribute">full_matrices</span>=<span class="literal">False</span>)</span><br><span class="line">scores_manual = U @ np.diag(s)</span><br><span class="line"></span><br><span class="line"><span class="built_in">print</span>(f<span class="string">&quot;SVD Results:&quot;</span>)</span><br><span class="line"><span class="built_in">print</span>(f<span class="string">&quot;U shape: &#123;U.shape&#125;, s length: &#123;len(s)&#125;, Vt shape: &#123;Vt.shape&#125;&quot;</span>)</span><br><span class="line"><span class="built_in">print</span>(f<span class="string">&quot;Principal component scores shape: &#123;scores_manual.shape&#125;&quot;</span>)</span><br><span class="line"></span><br><span class="line"><span class="comment"># 4. 解释方差计算</span></span><br><span class="line">explained_variance = s*<span class="number">*2</span> / (B.shape[0] - 1)</span><br><span class="line">total_variance = np.sum(explained_variance)</span><br><span class="line">explained_variance_ratio = explained_variance / total_variance</span><br><span class="line"></span><br><span class="line"><span class="built_in">print</span>(f<span class="string">&quot;\nExplained Variance Ratio (Manual PCA):&quot;</span>)</span><br><span class="line"><span class="keyword">for</span> i, ratio <span class="keyword">in</span> enumerate(explained_variance_ratio):</span><br><span class="line">    <span class="built_in">print</span>(f<span class="string">&quot;PC&#123;i+1&#125;: &#123;ratio:.3%&#125;&quot;</span>)</span><br><span class="line"></span><br><span class="line"><span class="comment"># 5. 绘制PCA结果</span></span><br><span class="line">plt.figure(figsize=(12, 5))</span><br><span class="line"></span><br><span class="line">plt.subplot(1, 2, 1)</span><br><span class="line">colors = [<span class="string">&#x27;red&#x27;</span>, <span class="string">&#x27;blue&#x27;</span>, <span class="string">&#x27;green&#x27;</span>]</span><br><span class="line"><span class="keyword">for</span> i, target <span class="keyword">in</span> enumerate(target_names):</span><br><span class="line">    idx = y == i</span><br><span class="line">    plt.scatter(scores_manual[idx, 0], scores_manual[idx, 1], </span><br><span class="line">               <span class="attribute">alpha</span>=0.7, <span class="attribute">label</span>=target, <span class="attribute">s</span>=50)</span><br><span class="line"></span><br><span class="line">plt.title(f<span class="string">&quot;Manual PCA: Iris Dataset\n(Should show clear class separation)&quot;</span>)</span><br><span class="line">plt.xlabel(f<span class="string">&quot;PC1 (&#123;explained_variance_ratio[0]:.2%&#125; variance)&quot;</span>)</span><br><span class="line">plt.ylabel(f<span class="string">&quot;PC2 (&#123;explained_variance_ratio[1]:.2%&#125; variance)&quot;</span>)</span><br><span class="line">plt.legend()</span><br><span class="line">plt.grid(<span class="literal">False</span>)</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="comment"># 6. 显示主成分中每一个特征的贡献（系数）,系数也有正负</span></span><br><span class="line">pc_columns = [f<span class="string">&quot;PC&#123;i+1&#125;&quot;</span> <span class="keyword">for</span> i <span class="keyword">in</span> range(Vt.shape[0])]</span><br><span class="line">pc_df = pd.DataFrame(Vt.T,  </span><br><span class="line">                    <span class="attribute">index</span>=iris.feature_names,</span><br><span class="line">                    <span class="attribute">columns</span>=pc_columns) </span><br><span class="line"><span class="built_in">print</span>(pc_df)</span><br><span class="line"></span><br><span class="line"><span class="comment"># 可视化前两个主成分</span></span><br><span class="line">plt.subplot(1, 2, 1)</span><br><span class="line">pc_df[[<span class="string">&#x27;PC1&#x27;</span>, <span class="string">&#x27;PC2&#x27;</span>]].plot(<span class="attribute">kind</span>=<span class="string">&#x27;bar&#x27;</span>, figsize=(5, 5))</span><br><span class="line">plt.title(<span class="string">&quot;Feature Contributions to PC1 and PC2 (Manual PCA)&quot;</span>)</span><br><span class="line">plt.xlabel(<span class="string">&quot;Features&quot;</span>)</span><br><span class="line">plt.ylabel(<span class="string">&quot;Contribution&quot;</span>)</span><br><span class="line">plt.grid(<span class="literal">True</span>, <span class="attribute">axis</span>=<span class="string">&#x27;y&#x27;</span>, <span class="attribute">alpha</span>=0.3)</span><br><span class="line">plt.tight_layout()</span><br><span class="line">plt.xticks(<span class="attribute">rotation</span>=45, <span class="attribute">ha</span>=<span class="string">&#x27;right&#x27;</span>) </span><br><span class="line">plt.show()</span><br></pre></td></tr></table></figure>
+<h1 id="2-PCA的代码实现及其应用"><a href="#2-PCA的代码实现及其应用" class="headerlink" title="2 PCA的代码实现及其应用"></a>2 PCA的代码实现及其应用</h1><h2 id="手动PCA"><a href="#手动PCA" class="headerlink" title="手动PCA"></a>手动PCA</h2><div class="code-container" data-rel="Routeros"><figure class="iseeu highlight routeros"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br><span class="line">56</span><br><span class="line">57</span><br><span class="line">58</span><br><span class="line">59</span><br><span class="line">60</span><br><span class="line">61</span><br><span class="line">62</span><br><span class="line">63</span><br><span class="line">64</span><br><span class="line">65</span><br><span class="line">66</span><br><span class="line">67</span><br><span class="line">68</span><br><span class="line">69</span><br><span class="line">70</span><br><span class="line">71</span><br><span class="line">72</span><br><span class="line">73</span><br><span class="line">74</span><br><span class="line">75</span><br><span class="line">76</span><br><span class="line">77</span><br><span class="line">78</span><br><span class="line">79</span><br><span class="line">80</span><br><span class="line">81</span><br><span class="line">82</span><br><span class="line">83</span><br><span class="line">84</span><br><span class="line">85</span><br><span class="line">86</span><br></pre></td><td class="code"><pre><span class="line">import pandas as pd</span><br><span class="line">import numpy as np</span><br><span class="line">import matplotlib.pyplot as plt</span><br><span class="line"><span class="keyword">from</span> sklearn.datasets import load_iris</span><br><span class="line"></span><br><span class="line"><span class="comment"># 1. 加载Iris数据集</span></span><br><span class="line">iris = load_iris()</span><br><span class="line">X = iris.data  </span><br><span class="line">y = iris.target</span><br><span class="line">target_names = iris.target_names</span><br><span class="line"></span><br><span class="line"><span class="built_in">print</span>(<span class="string">&quot;=== Iris Dataset Positive Control ===&quot;</span>)</span><br><span class="line"><span class="built_in">print</span>(f<span class="string">&quot;Data shape: &#123;X.shape&#125;&quot;</span>)</span><br><span class="line"><span class="built_in">print</span>(f<span class="string">&quot;Samples: &#123;X.shape[0]&#125;, Features: &#123;X.shape[1]&#125;&quot;</span>)</span><br><span class="line"><span class="built_in">print</span>(f<span class="string">&quot;Classes: &#123;target_names&#125;&quot;</span>)</span><br><span class="line"><span class="built_in">print</span>(f<span class="string">&quot;Feature names: &#123;iris.feature_names&#125;&quot;</span>)</span><br><span class="line"></span><br><span class="line"><span class="comment"># 2. 数据处理</span></span><br><span class="line">iris_df = pd.DataFrame(X, <span class="attribute">columns</span>=iris.feature_names)</span><br><span class="line">iris_df[<span class="string">&#x27;target&#x27;</span>] = y</span><br><span class="line">iris_df[<span class="string">&#x27;target_name&#x27;</span>] = [target_names[i] <span class="keyword">for</span> i <span class="keyword">in</span> y]</span><br><span class="line"></span><br><span class="line"><span class="built_in">print</span>(<span class="string">&quot;\n=== Manual PCA (Your Method) ===&quot;</span>)</span><br><span class="line"></span><br><span class="line"><span class="comment"># 行为样本 ，列为特征</span></span><br><span class="line">A = iris_df[iris.feature_names]  # (150, 4)</span><br><span class="line"><span class="built_in">print</span>(f<span class="string">&quot;Final A shape: &#123;A.shape&#125;&quot;</span>)</span><br><span class="line"><span class="built_in">print</span>(f<span class="string">&quot;the rank of A is &#123;np.linalg.matrix_rank(A)&#125;&quot;</span>)</span><br><span class="line"></span><br><span class="line"><span class="comment"># 中心化</span></span><br><span class="line">B = A - A.mean()</span><br><span class="line"><span class="built_in">print</span>(f<span class="string">&quot;Centered B shape: &#123;B.shape&#125;&quot;</span>)</span><br><span class="line"><span class="built_in">print</span>(f<span class="string">&quot;the rank of B is &#123;np.linalg.matrix_rank(B)&#125;&quot;</span>)</span><br><span class="line"></span><br><span class="line"><span class="comment"># 3. 进行SVD分解</span></span><br><span class="line">U, s, Vt = np.linalg.svd(B, <span class="attribute">full_matrices</span>=<span class="literal">False</span>)</span><br><span class="line">scores_manual = U @ np.diag(s)</span><br><span class="line"></span><br><span class="line"><span class="built_in">print</span>(f<span class="string">&quot;SVD Results:&quot;</span>)</span><br><span class="line"><span class="built_in">print</span>(f<span class="string">&quot;U shape: &#123;U.shape&#125;, s length: &#123;len(s)&#125;, Vt shape: &#123;Vt.shape&#125;&quot;</span>)</span><br><span class="line"><span class="built_in">print</span>(f<span class="string">&quot;Principal component scores shape: &#123;scores_manual.shape&#125;&quot;</span>)</span><br><span class="line"></span><br><span class="line"><span class="comment"># 4. 解释方差计算</span></span><br><span class="line">explained_variance = s*<span class="number">*2</span> / (B.shape[0] - 1)</span><br><span class="line">total_variance = np.sum(explained_variance)</span><br><span class="line">explained_variance_ratio = explained_variance / total_variance</span><br><span class="line"></span><br><span class="line"><span class="built_in">print</span>(f<span class="string">&quot;\nExplained Variance Ratio (Manual PCA):&quot;</span>)</span><br><span class="line"><span class="keyword">for</span> i, ratio <span class="keyword">in</span> enumerate(explained_variance_ratio):</span><br><span class="line">    <span class="built_in">print</span>(f<span class="string">&quot;PC&#123;i+1&#125;: &#123;ratio:.3%&#125;&quot;</span>)</span><br><span class="line"></span><br><span class="line"><span class="comment"># 5. 绘制PCA结果</span></span><br><span class="line">plt.figure(figsize=(12, 5))</span><br><span class="line"></span><br><span class="line">plt.subplot(1, 2, 1)</span><br><span class="line">colors = [<span class="string">&#x27;red&#x27;</span>, <span class="string">&#x27;blue&#x27;</span>, <span class="string">&#x27;green&#x27;</span>]</span><br><span class="line"><span class="keyword">for</span> i, target <span class="keyword">in</span> enumerate(target_names):</span><br><span class="line">    idx = y == i</span><br><span class="line">    plt.scatter(scores_manual[idx, 0], scores_manual[idx, 1], </span><br><span class="line">               <span class="attribute">alpha</span>=0.7, <span class="attribute">label</span>=target, <span class="attribute">s</span>=50)</span><br><span class="line"></span><br><span class="line">plt.title(f<span class="string">&quot;Manual PCA: Iris Dataset\n(Should show clear class separation)&quot;</span>)</span><br><span class="line">plt.xlabel(f<span class="string">&quot;PC1 (&#123;explained_variance_ratio[0]:.2%&#125; variance)&quot;</span>)</span><br><span class="line">plt.ylabel(f<span class="string">&quot;PC2 (&#123;explained_variance_ratio[1]:.2%&#125; variance)&quot;</span>)</span><br><span class="line">plt.legend()</span><br><span class="line">plt.grid(<span class="literal">False</span>)</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="comment"># 6. 显示主成分中每一个特征的贡献（系数）,系数也有正负</span></span><br><span class="line">pc_columns = [f<span class="string">&quot;PC&#123;i+1&#125;&quot;</span> <span class="keyword">for</span> i <span class="keyword">in</span> range(Vt.shape[0])]</span><br><span class="line">pc_df = pd.DataFrame(Vt.T,  </span><br><span class="line">                    <span class="attribute">index</span>=iris.feature_names,</span><br><span class="line">                    <span class="attribute">columns</span>=pc_columns) </span><br><span class="line"><span class="built_in">print</span>(pc_df)</span><br><span class="line"></span><br><span class="line"><span class="comment"># 可视化前两个主成分</span></span><br><span class="line">plt.subplot(1, 2, 1)</span><br><span class="line">pc_df[[<span class="string">&#x27;PC1&#x27;</span>, <span class="string">&#x27;PC2&#x27;</span>]].plot(<span class="attribute">kind</span>=<span class="string">&#x27;bar&#x27;</span>, figsize=(5, 5))</span><br><span class="line">plt.title(<span class="string">&quot;Feature Contributions to PC1 and PC2 (Manual PCA)&quot;</span>)</span><br><span class="line">plt.xlabel(<span class="string">&quot;Features&quot;</span>)</span><br><span class="line">plt.ylabel(<span class="string">&quot;Contribution&quot;</span>)</span><br><span class="line">plt.grid(<span class="literal">True</span>, <span class="attribute">axis</span>=<span class="string">&#x27;y&#x27;</span>, <span class="attribute">alpha</span>=0.3)</span><br><span class="line">plt.tight_layout()</span><br><span class="line">plt.xticks(<span class="attribute">rotation</span>=45, <span class="attribute">ha</span>=<span class="string">&#x27;right&#x27;</span>) </span><br><span class="line">plt.show()</span><br></pre></td></tr></table></figure></div>
 
-<h2 id="手动PCA运行结果"><a href="#手动PCA运行结果" class="headerlink" title="手动PCA运行结果"></a>手动PCA运行结果</h2><figure class="highlight asciidoc"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br></pre></td><td class="code"><pre><span class="line"></span><br><span class="line"><span class="section">=== Iris Dataset Positive Control ===</span></span><br><span class="line">Data shape: (150, 4)</span><br><span class="line">Samples: 150, Features: 4</span><br><span class="line">Classes: [<span class="emphasis">&#x27;setosa&#x27;</span> <span class="emphasis">&#x27;versicolor&#x27;</span> <span class="emphasis">&#x27;virginica&#x27;</span>]</span><br><span class="line">Feature names: [<span class="emphasis">&#x27;sepal length (cm)&#x27;</span>, <span class="emphasis">&#x27;sepal width (cm)&#x27;</span>, <span class="emphasis">&#x27;petal length (cm)&#x27;</span>, <span class="emphasis">&#x27;petal width (cm)&#x27;</span>]</span><br><span class="line"></span><br><span class="line"><span class="section">=== Manual PCA (Your Method) ===</span></span><br><span class="line">Final A shape: (150, 4)</span><br><span class="line">the rank of A is 4</span><br><span class="line">Centered B shape: (150, 4)</span><br><span class="line">the rank of B is 4</span><br><span class="line">SVD Results:</span><br><span class="line">U shape: (150, 4), s length: 4, Vt shape: (4, 4)</span><br><span class="line">Principal component scores shape: (150, 4)</span><br><span class="line"></span><br><span class="line">Explained Variance Ratio (Manual PCA):</span><br><span class="line">PC1: 92.462%</span><br><span class="line">PC2: 5.307%</span><br><span class="line">PC3: 1.710%</span><br><span class="line">PC4: 0.521%</span><br><span class="line"><span class="code">                        PC1       PC2       PC3       PC4</span></span><br><span class="line">sepal length (cm)  0.361387 -0.656589  0.582030  0.315487</span><br><span class="line">sepal width (cm)  -0.084523 -0.730161 -0.597911 -0.319723</span><br><span class="line">petal length (cm)  0.856671  0.173373 -0.076236 -0.479839</span><br><span class="line">petal width (cm)   0.358289  0.075481 -0.545831  0.753657</span><br><span class="line"></span><br></pre></td></tr></table></figure>
-<img src="/2025/12/02/PCA-Codes/PCA_manual.png" class="" title="Manual PCA plot">
-<img src="/2025/12/02/PCA-Codes/PCA_manual_contribution.png" class="" title="Manual PCA plot">
+<h2 id="手动PCA运行结果"><a href="#手动PCA运行结果" class="headerlink" title="手动PCA运行结果"></a>手动PCA运行结果</h2><div class="code-container" data-rel="Asciidoc"><figure class="iseeu highlight asciidoc"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br></pre></td><td class="code"><pre><span class="line"></span><br><span class="line"><span class="section">=== Iris Dataset Positive Control ===</span></span><br><span class="line">Data shape: (150, 4)</span><br><span class="line">Samples: 150, Features: 4</span><br><span class="line">Classes: [<span class="emphasis">&#x27;setosa&#x27;</span> <span class="emphasis">&#x27;versicolor&#x27;</span> <span class="emphasis">&#x27;virginica&#x27;</span>]</span><br><span class="line">Feature names: [<span class="emphasis">&#x27;sepal length (cm)&#x27;</span>, <span class="emphasis">&#x27;sepal width (cm)&#x27;</span>, <span class="emphasis">&#x27;petal length (cm)&#x27;</span>, <span class="emphasis">&#x27;petal width (cm)&#x27;</span>]</span><br><span class="line"></span><br><span class="line"><span class="section">=== Manual PCA (Your Method) ===</span></span><br><span class="line">Final A shape: (150, 4)</span><br><span class="line">the rank of A is 4</span><br><span class="line">Centered B shape: (150, 4)</span><br><span class="line">the rank of B is 4</span><br><span class="line">SVD Results:</span><br><span class="line">U shape: (150, 4), s length: 4, Vt shape: (4, 4)</span><br><span class="line">Principal component scores shape: (150, 4)</span><br><span class="line"></span><br><span class="line">Explained Variance Ratio (Manual PCA):</span><br><span class="line">PC1: 92.462%</span><br><span class="line">PC2: 5.307%</span><br><span class="line">PC3: 1.710%</span><br><span class="line">PC4: 0.521%</span><br><span class="line"><span class="code">                        PC1       PC2       PC3       PC4</span></span><br><span class="line">sepal length (cm)  0.361387 -0.656589  0.582030  0.315487</span><br><span class="line">sepal width (cm)  -0.084523 -0.730161 -0.597911 -0.319723</span><br><span class="line">petal length (cm)  0.856671  0.173373 -0.076236 -0.479839</span><br><span class="line">petal width (cm)   0.358289  0.075481 -0.545831  0.753657</span><br><span class="line"></span><br></pre></td></tr></table></figure></div>
+<img  
+                     lazyload
+                     src="/images/loading.svg"
+                     data-src="/2025/12/02/PCA-Codes/PCA_manual.png"
+                      class="" title="Manual PCA plot"
+                >
+<img  
+                     lazyload
+                     src="/images/loading.svg"
+                     data-src="/2025/12/02/PCA-Codes/PCA_manual_contribution.png"
+                      class="" title="Manual PCA plot"
+                >
 
 
 
-<h2 id="sklearn-PCA"><a href="#sklearn-PCA" class="headerlink" title="sklearn PCA"></a>sklearn PCA</h2><figure class="highlight routeros"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 6. 使用sklearn的PCA进行对比</span></span><br><span class="line"><span class="keyword">from</span> sklearn.decomposition import PCA</span><br><span class="line"></span><br><span class="line"><span class="built_in">print</span>(<span class="string">&quot;\n=== sklearn PCA Comparison ===&quot;</span>)</span><br><span class="line"></span><br><span class="line">pca_sklearn = PCA()</span><br><span class="line">scores_sklearn = pca_sklearn.fit_transform(A)</span><br><span class="line"></span><br><span class="line"><span class="built_in">print</span>(f<span class="string">&quot;sklearn PCA scores shape: &#123;scores_sklearn.shape&#125;&quot;</span>)</span><br><span class="line"><span class="built_in">print</span>(f<span class="string">&quot;Explained variance ratio (sklearn):&quot;</span>)</span><br><span class="line"><span class="keyword">for</span> i, ratio <span class="keyword">in</span> enumerate(pca_sklearn.explained_variance_ratio_[:4]):</span><br><span class="line">    <span class="built_in">print</span>(f<span class="string">&quot;PC&#123;i+1&#125;: &#123;ratio:.3%&#125;&quot;</span>)</span><br><span class="line"></span><br><span class="line"><span class="comment"># 绘制sklearn PCA结果</span></span><br><span class="line">plt.figure(figsize=(12, 5))</span><br><span class="line">plt.subplot(1, 2, 1)</span><br><span class="line"><span class="keyword">for</span> i, target <span class="keyword">in</span> enumerate(target_names):</span><br><span class="line">    idx = y == i</span><br><span class="line">    plt.scatter(scores_sklearn[idx, 0], scores_sklearn[idx, 1], </span><br><span class="line">               <span class="attribute">alpha</span>=0.7, <span class="attribute">label</span>=target, <span class="attribute">s</span>=50)</span><br><span class="line"></span><br><span class="line">plt.title(<span class="string">&quot;sklearn PCA: Iris Dataset\n(Reference comparison)&quot;</span>)</span><br><span class="line">plt.xlabel(f<span class="string">&quot;PC1 (&#123;pca_sklearn.explained_variance_ratio_[0]:.2%&#125; variance)&quot;</span>)</span><br><span class="line">plt.ylabel(f<span class="string">&quot;PC2 (&#123;pca_sklearn.explained_variance_ratio_[1]:.2%&#125; variance)&quot;</span>)</span><br><span class="line">plt.legend()</span><br><span class="line">plt.grid(<span class="literal">False</span>)</span><br><span class="line">plt.tight_layout()</span><br><span class="line">plt.show()</span><br><span class="line"></span><br><span class="line">correlation = np.corrcoef(scores_manual[:, 0], scores_sklearn[:, 0])[0, 1]</span><br><span class="line"></span><br><span class="line"><span class="built_in">print</span>(f<span class="string">&quot;Correlation between Manual PCA PC1 and sklearn PCA PC1: &#123;correlation:.4f&#125;&quot;</span>)</span><br><span class="line"></span><br></pre></td></tr></table></figure>
+<h2 id="sklearn-PCA"><a href="#sklearn-PCA" class="headerlink" title="sklearn PCA"></a>sklearn PCA</h2><div class="code-container" data-rel="Routeros"><figure class="iseeu highlight routeros"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 6. 使用sklearn的PCA进行对比</span></span><br><span class="line"><span class="keyword">from</span> sklearn.decomposition import PCA</span><br><span class="line"></span><br><span class="line"><span class="built_in">print</span>(<span class="string">&quot;\n=== sklearn PCA Comparison ===&quot;</span>)</span><br><span class="line"></span><br><span class="line">pca_sklearn = PCA()</span><br><span class="line">scores_sklearn = pca_sklearn.fit_transform(A)</span><br><span class="line"></span><br><span class="line"><span class="built_in">print</span>(f<span class="string">&quot;sklearn PCA scores shape: &#123;scores_sklearn.shape&#125;&quot;</span>)</span><br><span class="line"><span class="built_in">print</span>(f<span class="string">&quot;Explained variance ratio (sklearn):&quot;</span>)</span><br><span class="line"><span class="keyword">for</span> i, ratio <span class="keyword">in</span> enumerate(pca_sklearn.explained_variance_ratio_[:4]):</span><br><span class="line">    <span class="built_in">print</span>(f<span class="string">&quot;PC&#123;i+1&#125;: &#123;ratio:.3%&#125;&quot;</span>)</span><br><span class="line"></span><br><span class="line"><span class="comment"># 绘制sklearn PCA结果</span></span><br><span class="line">plt.figure(figsize=(12, 5))</span><br><span class="line">plt.subplot(1, 2, 1)</span><br><span class="line"><span class="keyword">for</span> i, target <span class="keyword">in</span> enumerate(target_names):</span><br><span class="line">    idx = y == i</span><br><span class="line">    plt.scatter(scores_sklearn[idx, 0], scores_sklearn[idx, 1], </span><br><span class="line">               <span class="attribute">alpha</span>=0.7, <span class="attribute">label</span>=target, <span class="attribute">s</span>=50)</span><br><span class="line"></span><br><span class="line">plt.title(<span class="string">&quot;sklearn PCA: Iris Dataset\n(Reference comparison)&quot;</span>)</span><br><span class="line">plt.xlabel(f<span class="string">&quot;PC1 (&#123;pca_sklearn.explained_variance_ratio_[0]:.2%&#125; variance)&quot;</span>)</span><br><span class="line">plt.ylabel(f<span class="string">&quot;PC2 (&#123;pca_sklearn.explained_variance_ratio_[1]:.2%&#125; variance)&quot;</span>)</span><br><span class="line">plt.legend()</span><br><span class="line">plt.grid(<span class="literal">False</span>)</span><br><span class="line">plt.tight_layout()</span><br><span class="line">plt.show()</span><br><span class="line"></span><br><span class="line">correlation = np.corrcoef(scores_manual[:, 0], scores_sklearn[:, 0])[0, 1]</span><br><span class="line"></span><br><span class="line"><span class="built_in">print</span>(f<span class="string">&quot;Correlation between Manual PCA PC1 and sklearn PCA PC1: &#123;correlation:.4f&#125;&quot;</span>)</span><br><span class="line"></span><br></pre></td></tr></table></figure></div>
 
-<h2 id="sklearn-PCA-运行结果"><a href="#sklearn-PCA-运行结果" class="headerlink" title="sklearn PCA 运行结果"></a>sklearn PCA 运行结果</h2><figure class="highlight asciidoc"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line"><span class="section">=== sklearn PCA Comparison ===</span></span><br><span class="line">sklearn PCA scores shape: (150, 4)</span><br><span class="line">Explained variance ratio (sklearn):</span><br><span class="line">PC1: 92.462%</span><br><span class="line">PC2: 5.307%</span><br><span class="line">PC3: 1.710%</span><br><span class="line">PC4: 0.521%</span><br><span class="line"></span><br><span class="line">Correlation between Manual PCA PC1 and sklearn PCA PC1: 1.0000</span><br><span class="line"></span><br></pre></td></tr></table></figure>
+<h2 id="sklearn-PCA-运行结果"><a href="#sklearn-PCA-运行结果" class="headerlink" title="sklearn PCA 运行结果"></a>sklearn PCA 运行结果</h2><div class="code-container" data-rel="Asciidoc"><figure class="iseeu highlight asciidoc"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line"><span class="section">=== sklearn PCA Comparison ===</span></span><br><span class="line">sklearn PCA scores shape: (150, 4)</span><br><span class="line">Explained variance ratio (sklearn):</span><br><span class="line">PC1: 92.462%</span><br><span class="line">PC2: 5.307%</span><br><span class="line">PC3: 1.710%</span><br><span class="line">PC4: 0.521%</span><br><span class="line"></span><br><span class="line">Correlation between Manual PCA PC1 and sklearn PCA PC1: 1.0000</span><br><span class="line"></span><br></pre></td></tr></table></figure></div>
 
-<img src="/2025/12/02/PCA-Codes/sklearn_PCA.png" class="" title="sklearn PCA plot">
+<img  
+                     lazyload
+                     src="/images/loading.svg"
+                     data-src="/2025/12/02/PCA-Codes/sklearn_PCA.png"
+                      class="" title="sklearn PCA plot"
+                >
 
 
 <h1 id="3-写在最后"><a href="#3-写在最后" class="headerlink" title="3 写在最后"></a>3 写在最后</h1><p>谁能想到在生物学中最经常使用的PCA分析涉及的知识会这么广泛，可能有人会说，PCA已经包装成函数了，没有必要去探究背后的数学原理，真的是这样吗？我对此也没有答案。不过我相信无用为大用，看似现在没用，未来可能有用，即使未来没用，我们也获得了探寻的快乐。PCA的核心知识就是线性代数中的奇异值分解，注意PCA是一种线性降维的方法，还有非线性降维的方法，这就触及到笔者的知识盲区了。不求进步多快，只要每天进步一点点，and happy everyday!</p>
-<h1 id="其他学习资料"><a href="#其他学习资料" class="headerlink" title="其他学习资料"></a>其他学习资料</h1><p>瑞利商定理：<br><a target="_blank" rel="noopener" href="https://www.cnblogs.com/xinyy-HilbertSpace/articles/16013387.html">https://www.cnblogs.com/xinyy-HilbertSpace/articles/16013387.html</a></p>
+<h1 id="其他学习资料"><a href="#其他学习资料" class="headerlink" title="其他学习资料"></a>其他学习资料</h1><p>瑞利商定理：<br><a class="link"   target="_blank" rel="noopener" href="https://www.cnblogs.com/xinyy-HilbertSpace/articles/16013387.html" >https://www.cnblogs.com/xinyy-HilbertSpace/articles/16013387.html<i class="fa-solid fa-arrow-up-right ml-[0.2em] font-light align-text-top text-[0.7em] link-icon"></i></a></p>
 
-      </div>
+		</div>
 
-    
-    
-    
+		
 
-    <footer class="post-footer">
-          <div class="post-tags">
-              <a href="/tags/%E4%B8%BB%E6%88%90%E5%88%86%E5%88%86%E6%9E%90/" rel="tag"># 主成分分析</a>
-          </div>
+		
+		<ul class="post-tags-box text-lg mt-1.5 flex-wrap justify-center flex md:hidden">
+			
+			<li class="tag-item mx-0.5">
+				<a href="/tags/%E4%B8%BB%E6%88%90%E5%88%86%E5%88%86%E6%9E%90/">#主成分分析</a>&nbsp;
+			</li>
+			
+		</ul>
+		
 
-        
+		
 
-          <div class="post-nav">
-            <div class="post-nav-item">
-                <a href="/2025/11/30/SVD_Codes/" rel="prev" title="SVD的数学原理及代码实现">
-                  <i class="fa fa-angle-left"></i> SVD的数学原理及代码实现
-                </a>
-            </div>
-            <div class="post-nav-item">
-                <a href="/2026/04/05/gradient-descent/" rel="next" title="梯度下降的原理及可视化">
-                  梯度下降的原理及可视化 <i class="fa fa-angle-right"></i>
-                </a>
-            </div>
-          </div>
-    </footer>
-  </article>
+		
+		<div class="article-nav my-8 flex justify-between items-center px-2 sm:px-6 md:px-8">
+			
+			<div class="article-prev border-border-color shadow-redefine-flat shadow-shadow-color-2 rounded-medium px-4 py-2 hover:shadow-redefine-flat-hover hover:shadow-shadow-color-2">
+				<a class="prev" rel="prev" href="/2026/04/05/gradient-descent/">
+					<span class="left arrow-icon flex justify-center items-center">
+						<i class="fa-solid fa-chevron-left"></i>
+					</span>
+					<span class="title flex justify-center items-center">
+						<span class="post-nav-title-item truncate max-w-48">梯度下降的原理及可视化</span>
+						<span class="post-nav-item">Prev posts</span>
+					</span>
+				</a>
+			</div>
+			
+			
+			<div class="article-next border-border-color shadow-redefine-flat shadow-shadow-color-2 rounded-medium px-4 py-2 hover:shadow-redefine-flat-hover hover:shadow-shadow-color-2">
+				<a class="next" rel="next" href="/2025/11/30/SVD_Codes/">
+					<span class="title flex justify-center items-center">
+						<span class="post-nav-title-item truncate max-w-48">SVD的数学原理及代码实现</span>
+						<span class="post-nav-item">Next posts</span>
+					</span>
+					<span class="right arrow-icon flex justify-center items-center">
+						<i class="fa-solid fa-chevron-right"></i>
+					</span>
+				</a>
+			</div>
+			
+		</div>
+		
+
+
+		
+	</div>
+
+	
+	<div class="toc-content-container">
+		<div class="post-toc-wrap">
+	<div class="post-toc">
+		<div class="toc-title">On this page</div>
+		<div class="page-title">PCA原理及代码实现</div>
+		<ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#0-PCA%E7%9A%84%E8%BF%87%E7%A8%8B"><span class="nav-text">0 PCA的过程</span></a><ol class="nav-child"><li class="nav-item nav-level-2"><a class="nav-link" href="#1-%E6%95%B0%E6%8D%AE%E5%87%86%E5%A4%87%E4%B8%8E%E4%B8%AD%E5%BF%83%E5%8C%96"><span class="nav-text">1. 数据准备与中心化</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#2-%E5%A5%87%E5%BC%82%E5%80%BC%E5%88%86%E8%A7%A3%EF%BC%88SVD%EF%BC%89"><span class="nav-text">2. 奇异值分解（SVD）</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#3-%E4%B8%BB%E6%88%90%E5%88%86%E5%BE%97%E5%88%86%E8%AE%A1%E7%AE%97"><span class="nav-text">3. 主成分得分计算</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#4-%E8%A7%A3%E9%87%8A%E6%96%B9%E5%B7%AE"><span class="nav-text">4. 解释方差</span></a></li></ol></li><li class="nav-item nav-level-1"><a class="nav-link" href="#1-%E4%B8%80%E4%BA%9B%E9%97%AE%E9%A2%98"><span class="nav-text">1 一些问题</span></a><ol class="nav-child"><li class="nav-item nav-level-2"><a class="nav-link" href="#1-BV%E7%9A%84%E6%84%8F%E4%B9%89%E6%98%AF%E4%BB%80%E4%B9%88%EF%BC%9F"><span class="nav-text">1 BV的意义是什么？</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#2-%E4%B8%BA%E4%BB%80%E4%B9%88vi%E7%9A%84%E6%96%B9%E5%90%91%E6%98%AFB%E6%8A%95%E5%BD%B1%E5%9D%90%E6%A0%87%E6%96%B9%E5%B7%AE%E6%9C%80%E5%A4%A7%E7%9A%84%E6%96%B9%E5%90%91%EF%BC%9F"><span class="nav-text">2 为什么vi的方向是B投影坐标方差最大的方向？</span></a></li></ol></li><li class="nav-item nav-level-1"><a class="nav-link" href="#2-PCA%E7%9A%84%E4%BB%A3%E7%A0%81%E5%AE%9E%E7%8E%B0%E5%8F%8A%E5%85%B6%E5%BA%94%E7%94%A8"><span class="nav-text">2 PCA的代码实现及其应用</span></a><ol class="nav-child"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%89%8B%E5%8A%A8PCA"><span class="nav-text">手动PCA</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%89%8B%E5%8A%A8PCA%E8%BF%90%E8%A1%8C%E7%BB%93%E6%9E%9C"><span class="nav-text">手动PCA运行结果</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#sklearn-PCA"><span class="nav-text">sklearn PCA</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#sklearn-PCA-%E8%BF%90%E8%A1%8C%E7%BB%93%E6%9E%9C"><span class="nav-text">sklearn PCA 运行结果</span></a></li></ol></li><li class="nav-item nav-level-1"><a class="nav-link" href="#3-%E5%86%99%E5%9C%A8%E6%9C%80%E5%90%8E"><span class="nav-text">3 写在最后</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E5%85%B6%E4%BB%96%E5%AD%A6%E4%B9%A0%E8%B5%84%E6%96%99"><span class="nav-text">其他学习资料</span></a></li></ol>
+
+	</div>
+</div>
+	</div>
+	
+</div>
+
+			</div>
+
+			
+		</div>
+
+		<div class="main-content-footer">
+			<footer class="footer pandas-footer"><div>© 2025 - 2026&nbsp;&nbsp; <a href="/">Pandas-zwx</a></div><div class="pandas-powered">POWERED BY <a href="https://hexo.io" target="_blank" rel="noopener noreferrer">Hexo</a></div></footer>
+		</div>
+	</div>
+
+	
+	<div class="post-tools">
+		<div class="post-tools-container">
+	<ul class="article-tools-list">
+		<!-- TOC aside toggle -->
+		
+		<li class="right-bottom-tools page-aside-toggle">
+			<i class="fa-regular fa-outdent"></i>
+		</li>
+		
+
+		<!-- go comment -->
+		
+	</ul>
+</div>
+	</div>
+	
+
+	<div class="right-side-tools-container">
+		<div class="side-tools-container">
+	<ul class="hidden-tools-list">
+		<li class="right-bottom-tools tool-font-adjust-plus flex justify-center items-center">
+			<i class="fa-regular fa-magnifying-glass-plus"></i>
+		</li>
+
+		<li class="right-bottom-tools tool-font-adjust-minus flex justify-center items-center">
+			<i class="fa-regular fa-magnifying-glass-minus"></i>
+		</li>
+
+		<li class="right-bottom-tools tool-dark-light-toggle flex justify-center items-center">
+			<i class="fa-regular fa-moon"></i>
+		</li>
+
+		<!-- rss -->
+		
+
+		
+
+		<li class="right-bottom-tools tool-scroll-to-bottom flex justify-center items-center">
+			<i class="fa-regular fa-arrow-down"></i>
+		</li>
+	</ul>
+
+	<ul class="visible-tools-list">
+		<li class="right-bottom-tools toggle-tools-list flex justify-center items-center">
+			<i class="fa-regular fa-cog fa-spin"></i>
+		</li>
+		
+		<li class="right-bottom-tools tool-scroll-to-top flex justify-center items-center">
+			<i class="arrow-up fas fa-arrow-up"></i>
+			<span class="percent"></span>
+		</li>
+		
+		
+	</ul>
+</div>
+	</div>
+
+	<div class="image-viewer-container" role="dialog" aria-modal="true" aria-label="Image viewer">
+	<button class="image-viewer-close" type="button" aria-label="Close">
+		<i class="fa-solid fa-xmark"></i>
+	</button>
+	<button class="image-viewer-prev" type="button" aria-label="Prev">
+		<i class="fa-solid fa-chevron-left"></i>
+	</button>
+	<div class="image-viewer-frame">
+		<img src="" alt="">
+	</div>
+	<div class="image-viewer-exif-panel hidden absolute left-1/2 bottom-20 -translate-x-1/2 w-[min(92vw,420px)] max-h-[60vh] overflow-hidden rounded-2xl bg-background-color-transparent-80 p-4 text-left shadow-redefine-flat backdrop-blur-md" role="dialog" aria-label="EXIF" aria-hidden="true">
+		<div class="flex items-center justify-between mb-3">
+			<span class="text-sm font-semibold text-first-text-color">EXIF</span>
+			<button class="image-viewer-exif-close flex h-8 w-8 items-center justify-center rounded-full bg-background-color-transparent-80 text-first-text-color transition hover:bg-background-color-transparent-40" type="button" aria-label="Close">
+				<i class="fa-solid fa-xmark text-[0.65rem]"></i>
+			</button>
+		</div>
+		<div class="image-viewer-exif-cards grid grid-cols-1 sm:grid-cols-2 gap-3 max-h-[50vh] overflow-y-auto pr-1 scrollbar-hide"></div>
+		<template class="image-viewer-exif-card-template">
+			<div class="rounded-lg bg-background-color-transparent-40 px-3 py-2">
+				<div class="image-viewer-exif-card-header flex items-center gap-2 mb-1">
+					<i class="image-viewer-exif-card-icon fa-solid fa-circle-info text-xs text-third-text-color"></i>
+					<div class="image-viewer-exif-card-title text-xs font-semibold text-first-text-color"></div>
+				</div>
+				<div class="image-viewer-exif-card-items flex flex-col gap-1"></div>
+			</div>
+		</template>
+	</div>
+	<button class="image-viewer-exif-toggle flex items-center gap-2 hidden absolute left-1/2 bottom-6 -translate-x-1/2 rounded-full border border-border-color bg-background-color-transparent-80 px-4 py-2 text-first-text-color backdrop-blur-md transition hover:bg-background-color-transparent-40" type="button" aria-label="EXIF" aria-expanded="false">
+		<i class="fa-solid fa-circle-info text-xs"></i>
+		<span class="text-xs font-semibold uppercase tracking-wider">EXIF</span>
+	</button>
+	<button class="image-viewer-next" type="button" aria-label="Next">
+		<i class="fa-solid fa-chevron-right"></i>
+	</button>
 </div>
 
 
-
-
-
-    <div class="comments utterances-container"></div>
+	
+	<div class="search-pop-overlay">
+	<div class="popup search-popup">
+		<div class="search-header">
+			<span class="search-input-field-pre">
+				<i class="fa-solid fa-keyboard"></i>
+			</span>
+			<div class="search-input-container">
+				<input autocomplete="off" autocorrect="off" autocapitalize="off" placeholder="Search..." spellcheck="false" type="search" class="search-input">
+			</div>
+			<span class="popup-btn-close">
+				<i class="fa-solid fa-times"></i>
+			</span>
+		</div>
+		<div id="search-result">
+			<div id="no-result">
+				<i class="fa-solid fa-spinner fa-spin-pulse fa-5x fa-fw"></i>
+			</div>
+		</div>
+	</div>
 </div>
-  </main>
+	
 
-  <footer class="footer">
-    <div class="footer-inner">
+</main>
 
-  <div class="copyright">
-    &copy; 
-    <span itemprop="copyrightYear">2026</span>
-    <span class="with-love">
-      <i class="fa fa-heart"></i>
-    </span>
-    <span class="author" itemprop="copyrightHolder">Pandas-zwx</span>
-  </div>
-  <div class="powered-by">Powered by <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/muse/" rel="noopener" target="_blank">NexT.Muse</a>
-  </div>
 
-    </div>
-  </footer>
+
+	
+<script src="/js/build/main.js" type="module"></script>
+
+
+
+
+
+
+
 
   
-  <div class="toggle sidebar-toggle" role="button">
-    <span class="toggle-line"></span>
-    <span class="toggle-line"></span>
-    <span class="toggle-line"></span>
-  </div>
-  <div class="sidebar-dimmer"></div>
-  <div class="back-to-top" role="button" aria-label="Back to top">
-    <i class="fa fa-arrow-up fa-lg"></i>
-    <span>0%</span>
-  </div>
+<script src="/js/build/libs/Typed.min.js"></script>
 
-<noscript>
-  <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
-</noscript>
-<script class="next-config" data-name="utterances" type="application/json">{"enable":true,"repo":"pandas-zwx/pandas-zwx.github.io","issue_term":"pathname","theme":"github-light"}</script>
-<script src="/js/third-party/comments/utterances.js" defer></script>
 
+
+
+
+
+
+
+
+
+<script src="/js/build/libs/moment-with-locales.min.js" data-swup-reload-script=""></script>
+
+
+
+	
 </body>
+
 </html>

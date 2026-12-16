@@ -1,0 +1,50 @@
+/* Site-specific styling. Keep the installed Redefine theme untouched. */
+:root { --pandas-accent: #94677c; }
+body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; }
+.home-banner-container { height: 76vh !important; min-height: 480px; max-height: 900px; overflow: hidden; }
+.home-banner-container .home-banner-background { height: 100% !important; transform: none !important; }
+.home-banner-container .home-banner-background::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg,rgba(31,26,42,.12),rgba(31,26,42,.12) 40%,rgba(31,26,42,.46)); }
+.home-banner-container .content { z-index: 1; padding: 32px 20px; }
+.home-banner-container .description { letter-spacing: -.035em; font-weight: 650; text-shadow: 0 3px 24px #29233570; }
+.home-banner-container .description p { letter-spacing: .04em; font-weight: 400; margin-top: 22px; }
+.home-banner-container #subtitle { font-style: normal; }
+.home-article-item { border-radius: 18px !important; margin-bottom: 22px; }
+.home-article-sticky-label { display: none !important; }
+.markdown-body { overflow-wrap: anywhere; }
+.markdown-body pre, .markdown-body .highlight { overflow-x: auto; }
+.moments-intro { padding: 18px 0 32px; }
+.section-eyebrow { color: var(--pandas-accent); font-size: 12px; font-weight: 700; letter-spacing: .18em; }
+.moments-intro h2 { margin: 14px 0 !important; border: 0 !important; font-size: clamp(26px, 4vw, 38px); letter-spacing: -.03em; }
+.moments-empty { padding: 55px 20px; text-align: center; border: 1px dashed #bca8b1; border-radius: 20px; }
+.moments-empty > span { font-size: 44px; color: #bd9067; }
+.moments-empty p { font-size: 20px; margin: 14px 0 4px; }
+.moments-empty small { opacity: .65; }
+.moment-card { padding: 24px; margin: 24px 0; border: 1px solid #bca8b155; border-radius: 18px; }
+.moment-card header { display:flex; gap: 12px; align-items: center; margin-bottom: 18px; }
+.moment-card header img { width: 44px; height: 44px; margin: 0; }
+.moment-card time { display: block; font-size: 12px; opacity: .6; }
+.moment-photos { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap: 10px; }
+.moment-photos img { width:100%; aspect-ratio:1; object-fit:cover; border-radius:12px; }
+@media(max-width: 640px) {
+ .home-banner-container { height: 65svh !important; min-height: 380px; }
+ .home-banner-container .description { font-size: 2.3rem !important; padding: 0 18px; }
+ .home-banner-container .description p { font-size: 1rem !important; }
+ .moment-card { padding: 18px; }
+}
+@media(prefers-reduced-motion:reduce) { *,*::before,*::after { scroll-behavior:auto !important; animation-duration:.01ms !important; transition-duration:.01ms !important; } }
+.home-banner-container { min-height: 480px !important; }
+.home-banner-container .description { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+.home-banner-container .content { min-height: 0 !important; }
+.home-article-item > div:has(> .fa-thumbtack) { display: none; }
+@media(max-width:640px) { .home-banner-container { min-height: 380px !important; } .home-banner-background img { object-position: 65% center; } }
+/* Keep long technical notes readable, with a quieter heading hierarchy. */
+.markdown-body h1 { font-size: 2rem !important; line-height: 1.35; }
+.markdown-body h2 { font-size: 1.65rem !important; line-height: 1.4; }
+.markdown-body h3 { font-size: 1.35rem !important; line-height: 1.45; }
+/* Center both footer lines within the page, including narrow viewports. */
+footer.footer.pandas-footer {
+  width: 100%; max-width: 100%; margin: 28px 0 0; padding: 28px 20px;
+  box-sizing: border-box; text-align: center; line-height: 1.8;
+  border-top: 1px solid var(--border-color); color: var(--third-text-color);
+}
+.pandas-footer .pandas-powered { font-size: 13px; margin-top: 3px; }
