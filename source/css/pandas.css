@@ -49,12 +49,12 @@ footer.footer.pandas-footer {
 }
 .pandas-footer .pandas-powered { font-size: 13px; margin-top: 3px; }
 
-/* Preserve the original two-paw emoji silhouette, enlarged and tinted pink. */
+/* Preserve the original two-paw emoji silhouette, enlarged and tinted warm apricot. */
 .home-banner-container #subtitle .pandas-paw {
   display: inline-block;
   font-size: 2em;
   line-height: 1;
   vertical-align: -.2em;
-  filter: brightness(0) saturate(100%) invert(65%) sepia(30%) saturate(1365%) hue-rotate(296deg) brightness(101%) contrast(90%) drop-shadow(0 1px 2px rgba(65, 20, 43, .4));
+  filter: brightness(0) saturate(100%) invert(85%) sepia(38%) saturate(620%) hue-rotate(335deg) brightness(104%) contrast(101%) drop-shadow(0 1px 2px rgba(65, 20, 43, .4));
 }
 .home-banner-container .typed-cursor { display: none !important; }
