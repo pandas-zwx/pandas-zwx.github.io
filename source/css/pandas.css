@@ -52,9 +52,9 @@ footer.footer.pandas-footer {
 /* Preserve the original two-paw emoji silhouette, enlarged and tinted pink. */
 .home-banner-container .pandas-paw {
   display: inline-block;
-  font-size: 1.25em;
+  font-size: 2em;
   line-height: 1;
-  vertical-align: -.12em;
+  vertical-align: -.2em;
   filter: brightness(0) saturate(100%) invert(65%) sepia(30%) saturate(1365%) hue-rotate(296deg) brightness(101%) contrast(90%) drop-shadow(0 1px 2px rgba(65, 20, 43, .4));
 }
 .home-banner-container .typed-cursor { display: none !important; }
