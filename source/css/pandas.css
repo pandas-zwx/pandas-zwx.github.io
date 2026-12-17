@@ -50,7 +50,7 @@ footer.footer.pandas-footer {
 .pandas-footer .pandas-powered { font-size: 13px; margin-top: 3px; }
 
 /* Preserve the original two-paw emoji silhouette, enlarged and tinted pink. */
-.home-banner-container .pandas-paw {
+.home-banner-container #subtitle .pandas-paw {
   display: inline-block;
   font-size: 2em;
   line-height: 1;
