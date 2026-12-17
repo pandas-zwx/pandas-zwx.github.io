@@ -69,7 +69,7 @@ home_banner:
   title: Welcome to<br>Pandas-zwx’s channel
   subtitle:
     text:
-      - "Chatty Animal Lover \U0001F43E"
+      - "Chatty Animal Lover"
     hitokoto:
       enable: false
       show_author: false
