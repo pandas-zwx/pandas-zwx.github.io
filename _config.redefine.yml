@@ -4,7 +4,7 @@ info:
   author: Pandas-zwx
   url: 'https://pandas-zwx.github.io'
 defaults:
-  favicon: /images/pandas-mark.svg
+  favicon: /images/luffy-favicon.png
   logo: ''
   avatar: /images/luffy-avatar.jpg
 colors:
