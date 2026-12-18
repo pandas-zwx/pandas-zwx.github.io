@@ -6,7 +6,7 @@ info:
 defaults:
   favicon: /images/pandas-mark.svg
   logo: ''
-  avatar: /images/pandas-mark.svg
+  avatar: /images/luffy-avatar.jpg
 colors:
   primary: '#94677c'
   secondary: null
