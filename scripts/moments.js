@@ -23,7 +23,8 @@ function card(entry, detail = false) {
   const date = new Date(entry.date).toLocaleString('en-GB', {timeZone:'Asia/Shanghai',year:'numeric',month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'});
   const body = hexo.render.renderSync({text:entry.content,engine:'markdown'});
   const title = !detail && entry.title ? `<h2 class="moment-title"><a href="${escape(entry.url)}">${escape(entry.title)}</a></h2>` : '';
-  return `<article class="moment-card"><header><img src="/images/pandas-mark.svg" alt=""><div><strong>Pandas-zwx</strong><time datetime="${escape(entry.date)}">${escape(date)}</time></div></header>${title}${body}${photos ? `<div class="moment-photos">${photos}</div>` : ''}${detail ? '' : `<p><a href="${entry.url}">Comments &amp; details →</a></p>`}</article>`;
+  const avatar = hexo.theme.config.defaults.avatar;
+  return `<article class="moment-card"><header><img src="${escape(avatar)}" alt="Pandas-zwx avatar"><div><strong>Pandas-zwx</strong><time datetime="${escape(entry.date)}">${escape(date)}</time></div></header>${title}${body}${photos ? `<div class="moment-photos">${photos}</div>` : ''}${detail ? '' : `<p><a href="${entry.url}">Comments &amp; details →</a></p>`}</article>`;
 }
 hexo.extend.generator.register('moments', function () {
   return moments().map(entry => ({path:entry.url.slice(1)+'index.html',layout:'page',data:{title:entry.title || 'Moment',comment:true,comments:true,content:`<p><a href="/moments/">← All moments</a></p>${card(entry,true)}`}}));
