@@ -30,7 +30,7 @@ On conflicts, publication stops. Either resolve the marked files, `git add` thos
 
 ## Moments: write online
 
-Open https://pandas-zwx.github.io/admin/ and log in with GitHub. Select Moments → New Moment, write your text, use Photos to select and upload local images, and Publish. A short title helps identify entries in the editor. Files live in `content/moments/*.yml`; uploads live in `source/images/moments/`.
+Open https://pandas-zwx.github.io/admin/ and log in with GitHub. Select Moments → New Moment, write your text, use Photos to select and upload local images, and Publish. The title appears on both the Moments list card and the detail page. Files live in `content/moments/*.yml`; uploads live in `source/images/moments/`.
 
 Each moment's filename becomes its permanent ID and URL. Editing dates/text does not rename the file in the CMS. Do not manually rename the YAML file: that would change its comment thread. Comments open on each moment's independent detail page. Only the owner can edit; visitors with GitHub accounts can comment through Utterances.
 

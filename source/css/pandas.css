@@ -23,6 +23,9 @@ body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC"
 .moment-card header { display:flex; gap: 12px; align-items: center; margin-bottom: 18px; }
 .moment-card header img { width: 44px; height: 44px; margin: 0; }
 .moment-card time { display: block; font-size: 12px; opacity: .6; }
+.markdown-body .moment-card .moment-title { margin: 0 0 14px; padding: 0; border: 0; font-size: 1.35rem !important; line-height: 1.45; }
+.moment-title a { color: inherit; text-decoration: none; border-bottom: 0; }
+.moment-title a:hover { color: var(--pandas-accent); }
 .moment-photos { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap: 10px; }
 .moment-photos img { width:100%; aspect-ratio:1; object-fit:cover; border-radius:12px; }
 @media(max-width: 640px) {
