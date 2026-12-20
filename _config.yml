@@ -79,6 +79,26 @@ index_generator:
   path: ''
   per_page: 8
   order_by: -date
+  # Keep the imported articles in their original order, after newer posts.
+  # New posts do not belong in this list and need no sticky/sorting value.
+  legacy_order:
+    - _posts/Classical-Linear-Regression-Model.md
+    - _posts/Denoising-Diffusion-Probabilistic-Models.md
+    - _posts/LSTM.md
+    - _posts/RNN-gradient-disappear.md
+    - _posts/Bayesian-inference.md
+    - _posts/isoperimetric-problem.md
+    - _posts/calculus-of-variations.md
+    - _posts/Fourier-Series.md
+    - _posts/gradient-descent.md
+    - _posts/SVD_Codes.md
+    - _posts/PCA-Codes.md
+    - _posts/RoPE.md
+    - _posts/transformer.md
+    - _posts/multihead-PE.md
+    - _posts/Bahdanau——attention.md
+    - _posts/Encoder-Decoder-LSTM.md
+    - _posts/CNN.md
 
 # Category & Tag
 default_category: uncategorized

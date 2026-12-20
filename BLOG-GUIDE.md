@@ -40,6 +40,6 @@ The previous empty `source/_data/moments.yml` is no longer the data source.
 
 Theme: `_config.redefine.yml`; CSS: `source/css/pandas.css`; About: `source/about/index.md`; wallpaper: `source/images/background.jpg`.
 
-Original post dates, ordering values, and links are preserved. The previous NexT theme and configuration snapshot remain in `/Users/zhaowenxuan/codex/blog-redesign-backup/`.
+New articles appear first on Home, newest publication date first. The older imported articles retain their original relative order through `index_generator.legacy_order` in `_config.yml`. New articles need only their normal `date`; do not add `sticky` values or add new articles to the legacy list. Original article dates and links are preserved. The previous NexT theme and configuration snapshot remain in `/Users/zhaowenxuan/codex/blog-redesign-backup/`.
 
 Source files now live on GitHub's `source` branch. The old `main` branch is a legacy generated-site backup; don't edit it or deploy to it manually. Credentials stay out of the source repository.

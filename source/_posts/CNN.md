@@ -6,7 +6,6 @@ categories:
 tags:
   - CNN
 mathjax: true
-sticky: 1
 ---
 
 CNN的部分是在 2025年 9 月发在简书上了，现在搬运到我的 blog 上面。

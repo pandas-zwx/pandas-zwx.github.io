@@ -6,7 +6,6 @@ categories:
 tags:
   - Transformer
 mathjax: true
-sticky: 5
 ---
 
 

@@ -6,7 +6,6 @@ categories:
 tags:
   - Classical Linear Regression Model
 mathjax: true
-sticky: 15
 ---
 
 

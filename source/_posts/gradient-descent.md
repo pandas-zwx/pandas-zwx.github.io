@@ -6,7 +6,6 @@ categories:
 tags:
   - 梯度下降
   - 机器学习
-sticky: 8
 ---
 
 # 0 什么是梯度下降

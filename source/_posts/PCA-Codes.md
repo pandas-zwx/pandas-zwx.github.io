@@ -6,7 +6,6 @@ categories:
 tags:
   - 主成分分析
 comments: true  
-sticky: 7
 ---
 
 

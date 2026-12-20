@@ -6,7 +6,6 @@ categories:
 tags:
   - 最速降线问题
 mathjax: true
-sticky: 10
 ---
 
 

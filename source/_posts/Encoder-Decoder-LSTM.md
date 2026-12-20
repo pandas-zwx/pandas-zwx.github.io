@@ -6,7 +6,6 @@ categories:
 tags:
   - LSTM
 mathjax: true
-sticky: 2
 ---
 
 

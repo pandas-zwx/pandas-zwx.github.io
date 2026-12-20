@@ -6,7 +6,6 @@ categories:
 tags:
   - LSTM model
 mathjax: true
-sticky: 13
 ---
 
 # Introduction

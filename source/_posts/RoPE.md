@@ -6,7 +6,6 @@ categories:
 tags:
   - PositionEncoding
 mathjax: true
-sticky: 6
 ---
 
 这部分的内容是在 2025年 11 月发布在简书上的，现在搬运到我的 blog 上面。

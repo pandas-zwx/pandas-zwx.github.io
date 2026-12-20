@@ -6,7 +6,6 @@ categories:
 tags:
   - 贝叶斯推断
 mathjax: true
-sticky: 12
 ---
 
 

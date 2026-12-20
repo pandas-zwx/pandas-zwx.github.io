@@ -6,7 +6,6 @@ categories:
 tags:
   - PostionEncoding
 mathjax: true
-sticky: 4
 ---
 
 

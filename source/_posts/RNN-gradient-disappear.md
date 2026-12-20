@@ -6,7 +6,6 @@ categories:
 tags:
   - RNN model
 mathjax: true
-sticky: 12
 ---
 
 # Introduction

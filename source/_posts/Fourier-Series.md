@@ -7,7 +7,6 @@ tags:
   - 傅里叶级数
   - 吉布斯现象
 mathjax: true
-sticky: 9
 ---
 
 # 1 背景

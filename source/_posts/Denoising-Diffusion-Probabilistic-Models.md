@@ -6,7 +6,6 @@ categories:
 tags:
   - Diffusion model
 mathjax: true
-sticky: 14
 ---
 
 # 1.Introduction

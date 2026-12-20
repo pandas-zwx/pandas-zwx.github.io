@@ -6,7 +6,6 @@ categories:
 tags:
   - 奇异值分解
 comments: true
-sticky: 8
 ---
 
 

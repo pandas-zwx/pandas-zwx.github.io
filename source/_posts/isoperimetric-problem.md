@@ -6,7 +6,6 @@ categories:
 tags:
   - 等周问题
 mathjax: true
-sticky: 11
 ---
 
 # 1 等周问题的背景
