@@ -18,6 +18,8 @@ Classical Linear Regression（经典线性回归）应该是统计学和机器�
 本文主要记录 Classical Linear Regression 中 OLS 的完整数学推导过程。
 
 
+<!-- more -->
+
 # Mathematical derivation of Classical Linear Regression Model
 
 <figure>

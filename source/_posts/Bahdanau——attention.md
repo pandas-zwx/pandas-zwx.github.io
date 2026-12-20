@@ -15,6 +15,8 @@ Bahdanau—attention的部分是在 2025年 10 月发在简书上了，现在搬
 # 1 背景介绍
 在上一篇文章中，我们介绍了Encoder-Decoder架构，但是这个架构有个问题。就是如果想建模长序列的话，最终encoder编码的最后一个时间步的隐状态很可能会丢失掉最初时间步的信息。所以我们想，能不能decoder解码的时候能够动态的关注encoder中的不同时间步的信息，这样就能够克服信息瓶颈。这跟我们考四六级的翻译题很相似，比如你要中译英，每翻译一个单词，我们可能都会看一下这个单词附近的主语啊副词啊动词啊形容词啊之类的。所以Bahdanau attention的核心就是decoder解码的时候，decoder的隐状态与encoder中的output（src_len,batch_size,hidden_dim）也就是每一个时间步的隐状态，计算一个attention score，说得直白点就是encoder中哪一个时间步对解码器的当前时间步影响较大，计算attention score 的时候相当于一个小型的前馈神经网络。
 
+<!-- more -->
+
 # 2 流程图
 <figure>
   <img src="Bahdanau attention in neural machine translation.png" alt="Bahdanau attention in neural machine translation.png">

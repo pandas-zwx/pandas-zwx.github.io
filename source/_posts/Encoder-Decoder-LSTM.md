@@ -18,6 +18,8 @@ mathjax: true
 
 
 
+<!-- more -->
+
 <figure>
   <img src="Encoder-Decoder.png" alt="Encoder-Decoder.png">
   <figcaption>图1 Encoder-Decoder</figcaption>

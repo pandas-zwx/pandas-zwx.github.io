@@ -15,6 +15,8 @@ mathjax: true
 # 参数量
 模型参数量: 39,876,655。
 
+<!-- more -->
+
 # 代码
 
 ##1 config.py

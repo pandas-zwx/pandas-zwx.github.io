@@ -12,6 +12,8 @@ mathjax: true
 这部分的内容是在 2025年 10 月发布在简书上的，现在搬运到我的 blog 上面。重新看了下，感觉里面一些当初不懂的问题，现在是可以搞懂的了。
 
 
+<!-- more -->
+
 # 1 core formula
 <figure>
   <img src="postitional_encoding.png" alt="postitional_encoding.png">

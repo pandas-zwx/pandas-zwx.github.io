@@ -11,6 +11,8 @@ mathjax: true
 # Introduction
 书接上回，在上一篇 Blog《RNN 梯度消失和梯度爆炸的解析》中，我们详细分析了 RNN 为什么容易发生梯度消失和梯度爆炸，并提到 LSTM 能够在一定程度上缓解这些问题。那么，LSTM 究竟是如何做到的呢？这篇 Blog 将会从数学推导的角度，详细分析 LSTM 为什么能够缓解梯度消失和梯度爆炸。
 
+<!-- more -->
+
 # Background
 
 ## Tanh and Sigmoid

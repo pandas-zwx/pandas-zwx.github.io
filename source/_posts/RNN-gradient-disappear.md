@@ -11,6 +11,8 @@ mathjax: true
 # Introduction
 据说哈，RNN 很容易出现梯度消失和梯度爆炸。那这两个问题到底是怎么发生的呢？这篇 blog 会带你一步一步拆开 RNN 的梯度传播过程，仔细看看为什么梯度会越来越小，甚至接近 0；又为什么有时候梯度会越来越大，最后直接爆炸。
 
+<!-- more -->
+
 # Background knowledge
 
 ## Introduction of tanh(x)
