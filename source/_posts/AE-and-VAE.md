@@ -395,7 +395,7 @@ $$
 
 VAE 的重建项和 KL 正则项，都来自负的变分下界，即 $-\mathrm{ELBO}$。
 
-也终于明白名字里的 “Variational” 在说什么了。它的核心是对难以求解的后验做变分近似，而不只是给 AE 的潜在表示加一点噪声。
+也终于明白名字里的 “Variational” 在说什么了。它的核心是对难以求解的后验做变分近似。
 
 终于也是真正弄明白了 VAE 是咋工作的，原理是什么。我记得费曼说过：“I learned very early the difference between knowing the name of something and knowing something.” 知道一个事物的名字跟真正了解一个事物之间的差距太大了。
 
